@@ -1,0 +1,30 @@
+#ifndef RECT_OUTLINE_H_
+#define RECT_OUTLINE_H_
+
+typedef struct
+{
+    int x;
+    int y;
+    int width;
+    int height;
+    int colour;
+    char* str; 
+} Rect_Outline;
+
+// create routine for memory
+Rect_Outline* rect__outline_create(int x, int y, int width, int height, int colour, const char* str);
+
+// set colour to be printed
+int rect_outline_set_colour(Rect_Outline* rect, int colour);
+
+// set string to be printed
+int rect_outline_set_str(Rect_Outline* rect, const char* str);
+
+// draw to ncurses screen
+int rect_outline_refresh(Rect_Outline* rect);
+
+// create, refresh then destroy (drawn to screen)
+int rect_outline(int x, int y, int width, int height, int colour, const char* str);
+
+
+#endif // RECT_OUTLINE_H_

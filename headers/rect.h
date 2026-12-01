@@ -21,7 +21,7 @@ int rect_set_colour(Rect* rect, int colour);
 int rect_set_str(Rect* rect, const char* str);
 
 // draw to ncurses screen
-int rect_refresh(Rect* rect);
+int rect_refresh(const Rect* rect);
 
 // create, refresh then destroy (drawn to screen)
 int rect(int x, int y, int width, int height, int colour, const char* str);

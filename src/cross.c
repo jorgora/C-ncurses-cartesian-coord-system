@@ -96,7 +96,7 @@ int cross(int x, int y)
         }
         else
         {
-            mvprintw((max_y / 2) - y, i, "~");      
+            mvprintw((max_y / 2) - y, i, "-");      
         }
         
     }

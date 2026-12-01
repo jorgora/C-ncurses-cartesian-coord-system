@@ -14,7 +14,7 @@ typedef struct
 Circle* circle_create(int x, int y, int radius, int colour, const char* str);
 
 //draw to ncurses screen
-int circle_refresh(Circle* circle);
+int circle_refresh(const Circle* circle);
 
 //create, refresh then destroy (draw to screen)
 int circle(int x, int y, int radius, int colour, const char* str);

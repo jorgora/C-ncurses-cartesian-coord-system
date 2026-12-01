@@ -89,7 +89,7 @@ int func_set_str(Func* func, const char* str)
 
 
 // draw on ncurse screen
-int func_refresh(Func* func)
+int func_refresh(const Func* func)
 {
     // handle NULL pointer error
     if (func == NULL) return FAIL;

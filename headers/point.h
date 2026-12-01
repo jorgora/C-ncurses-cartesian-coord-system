@@ -25,7 +25,7 @@ int point_set_str(Point* point, const char* str);
 int point_set_colour(Point* point, int colour);
 
 // draw to ncurses screen
-int point_refresh(Point* point);
+int point_refresh(const Point* point);
 
 // create, refresh then destroy (drawn on screen)
 int point(int x, int y, int colour, const char* str);

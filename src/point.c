@@ -5,8 +5,8 @@
 #include "../headers/point.h"
 
 // exit codes
-#define FAIL -1
 #define SUCCESS 0
+#define FAIL -1
 
 // create routine for memory
 Point *point_create(int x, int y, int colour, const char *str)
@@ -113,7 +113,7 @@ int point_set_str(Point* point, const char* str)
 }
 
 // draw on ncurses screen
-int point_refresh(Point* point)
+int point_refresh(const Point* point)
 {
     // handle NULL pointer error
     if (point == NULL) return FAIL;

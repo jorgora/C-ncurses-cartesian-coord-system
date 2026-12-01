@@ -21,7 +21,7 @@ int func_set_colour(Func* func, int colour);
 int func_set_str(Func* func, const char* str);
 
 // draw on ncurses screen
-int func_refresh(Func* func);
+int func_refresh(const Func* func);
 
 // create, refresh then destroy (drawn on the screen)
 int func(double (*func) (double x), int colour, const char* str);

@@ -65,7 +65,7 @@ int rect_set_str(Rect *rect, const char *str)
 }
 
 // draw to ncurses screen
-int rect_refresh(Rect *rect)
+int rect_refresh(const Rect *rect)
 {
     // handle NULL pointer error
     if (rect == NULL) return FAIL;

@@ -1,0 +1,118 @@
+#include <ncurses.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "../headers/point.h"
+#include "../headers/rect.h"
+#include "../headers/rect_outline.h"
+
+#define FAIL -1
+#define SUCCESS 0
+
+// create routine for memory
+Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colour, const char *str)
+{
+   // handle invalid colour error
+    if (colour < 1) return NULL;
+
+    // handle NULL str error
+    if (str == NULL) return NULL;
+
+    // create pointer
+    Rect_Outline *rect_outline = malloc(sizeof(Rect));
+
+    // handle malloc error
+    if (rect_outline == NULL) return NULL;
+
+    // assign data
+    rect_outline->x = x;
+    rect_outline->y = y;
+    rect_outline->width = width;
+    rect_outline->height = height;
+    rect_outline->colour = colour;
+    rect_outline->str = strdup(str);
+
+    //exit
+    return rect_outline;
+}
+
+// set colour to be printed
+int rect_outline_set_colour(Rect_Outline* rect_outline, int colour)
+{
+    // handle NULL pointer error
+    if (rect_outline == NULL) return FAIL;
+
+    //assign data
+    rect_outline->colour = colour;
+
+    //exit
+    return SUCCESS;
+}
+
+// set string to be printed
+int rect_outline_set_str(Rect_Outline *rect_outline, const char *str)
+{
+    // handle NULL pointer error
+    if (rect_outline == NULL) return FAIL;
+
+    // handle NULL str error
+    if(str == NULL) return FAIL;
+
+    // assign data
+    rect_outline->str = strdup(str);
+
+    //exit
+    return SUCCESS;
+}
+
+// draw to ncurses screen
+int rect_outline_refresh(Rect_Outline *rect_outline)
+{
+    // handle NULL pointer error
+    if (rect_outline == NULL) return FAIL;
+
+    // for rect_outline width
+    for(int i = rect_outline->x; i < (rect_outline->x + rect_outline->width + 1); i++)
+    {
+        // for rect_outline height
+        for(int j = rect_outline->y; j < (rect_outline->y + rect_outline->height + 1); j++)
+        {
+            // if it is at the edge of the square (hideous)
+            if(i == rect_outline->x || i == rect_outline->x + rect_outline->height || j == rect_outline->y || j == rect_outline->y + rect_outline->height)
+            {
+            // draw points
+                point(i, j, rect_outline->colour, rect_outline->str);
+            }
+        }
+    }
+
+    // exit
+    return SUCCESS;
+}
+
+// create, refresh then destroy (drawn on screen)
+int rect_outline(int x, int y, int width, int height, int colour, const char *str)
+{
+   // handle invalid colour error
+    if (colour < 1) return FAIL;
+
+    // handle NULL str error
+    if (str == NULL) return FAIL;
+
+    // create pointer
+    Rect_Outline* rect_outline = rect_outline_create(x, y, width, height, colour, str);
+
+    // handle malloc error
+    if (rect_outline == NULL) return FAIL;
+
+    // draw to screen
+    rect_outline_refresh(rect_outline);
+
+    // free memory
+    free(rect_outline->str);
+    free(rect_outline);
+    rect_outline = NULL;
+
+    // exit
+    return SUCCESS;
+}

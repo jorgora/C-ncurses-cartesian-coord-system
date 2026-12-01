@@ -36,8 +36,19 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
     return circle;
 }
 
+int circle_has_coordinate(const Circle* circle, int x, int y)
+{
+     // handle NULL pointer error
+    if (circle == NULL) return FAIL;
+
+    int horizontal_distance_from_centre = x - circle->x;
+    int vertical_distance_from_centre = y - circle->y;
+   
+    return pow(horizontal_distance_from_centre,  2) + pow(vertical_distance_from_centre, 2) <= pow(circle->radius, 2);
+}
+
 //draw to ncurses screen (NOT WORKING)
-int circle_refresh(Circle* circle)
+int circle_refresh(const Circle* circle)
 {
     // handle NULL pointer error
     if (circle == NULL) return FAIL;
@@ -46,13 +57,14 @@ int circle_refresh(Circle* circle)
     for(int i = circle->x - circle->radius; i < circle->x + circle->radius; i++)
     {
         // for circle radius y
-        for(int j = circle->y - circle->radius; j < circle->y + circle->radius; j++)
+        for(int j = circle->y - circle->radius; j <  circle->y + circle->radius; j++)
         {
             // if point within the circle
-            if((circle->x + i <  (2 * M_PI * circle->radius)))
+            if(circle_has_coordinate(circle, i, j))
             {
                 // draw points
                 point(i, j, circle->colour, circle->str);
+
             }
         }
     }

@@ -3,25 +3,33 @@
 #include <ncurses.h>
 
 #include "../headers/point.h"
+#include "../headers/circle.h"
+#include "../headers/circle_outline.h"
 #include "../headers/rect.h"
+#include "../headers/rect_outline.h"
 #include "../headers/cross.h"
 #include "../headers/colour_pairs.h"
 #include "../headers/func.h"
 #include "../headers/numberline.h"
 
-double big_sin(double x)
+#define SUCCESS 0
+#define FAIL -1
+
+
+double sin_function(double x)
 {
  return sin(x/10) * 10; 
 }
 
-double big_cos(double x)
+double cos_function(double x)
 {
  return cos(x/10) * 10; 
 }
 
-double big_tan(double x)
+void draw_functions(void)
 {
- return tan(x/10) * 10; 
+    func(sin_function, 1, "GO");
+    func(cos_function, 2, "PO");
 }
 
 void draw_face(void)
@@ -69,19 +77,15 @@ void draw_face(void)
     }
 }
 
-
-int main(void)
+// initialise colours
+int init_colour(void)
 {
-    // init screen (start ncurses)
-    // all ncurses code between initscr() and endwin()
-    initscr();
-
     // handle no colour error
     if(!has_colors())
     {
         printw("Terminal does not support colours");
         getch();
-        return EXIT_FAILURE;
+        return FAIL;
     }
 
     // start ncurses colors
@@ -90,9 +94,25 @@ int main(void)
     // make a lot of colour pairs
     colour_pairs_init();
 
+    // exit
+   return SUCCESS; 
+}
+
+
+int main(void)
+{
+    // start ncurses
+    initscr();
+
+    // init colour or handle no colour error
+    if(init_colour() == FAIL) return EXIT_FAILURE;
+
     // create window pointer
     WINDOW* win = newwin(10, 20, 10, 10);
 
+    // handle malloc error
+    if(win == NULL) return EXIT_FAILURE;
+    
     // refresh main screen to match whats in memory
     // equiv wrefresh(stdscr)
     refresh();
@@ -101,24 +121,43 @@ int main(void)
     wrefresh(win);
 
     // dot grid
-    rect(-70, -70, 150, 150, 6, ". ");
+    // rect(-70, -70, 150, 150, 6, ". "); // old green
+    rect(-60, 0, 120, 30 , 10, " ."); // yellow starry night
 
+    // variables for scanning whole x axis
+    const int X_AXIS_START  = -53;
+    const int X_AXIS_END = 53;
+    
+    // for each x axis pixel
+    for(int i = X_AXIS_START; i < X_AXIS_END; i+=2)
+    {
+        // draw a blank
+        rect(i, 0, 0, 30 , 10, "  ");
+    }
+
+    // circle
+    circle(0, 0, 12, 10, "W1"); // sun
+    circle(38,  14, 8, 18, "xz"); // moon
+    
     // numbered cross
     cross(0, 0);
 
     // draw face
     draw_face();
 
-    // numberline
-    numberline(4, 14, 15, 5);
+    // small rect
+    rect(7, -7, 1, 0, 7, "PY");
 
     // functions
-    func(big_sin, 1, "GO");
-    func(big_cos, 2, "PO");
+    draw_functions();
 
-    //circle (not working)
-    //circle(-10, -10, 10, 8, "RT");
+    // numberline
+    numberline(4, 14, 15, 5);
     
+    // rects
+    rect(-15, 10, 5, 5, 03, "DE");
+    rect_outline(-15, -15, 10, 10, 14, "FX");
+
     // refresh window
     wrefresh(win);
 
@@ -128,9 +167,12 @@ int main(void)
 
     // wait for keypress - returns int value of key
     getch();
-    
-    // deallocate memory  (end ncurses)
+
+    // end ncurses
     endwin();
+
+    //free memory
+    free(win);
 
     // exit program
     return EXIT_SUCCESS;
