@@ -1,0 +1,67 @@
+#+title: Backup Mains
+
+* draw face
+#+begin_src c
+void draw_face(void)
+{
+    // face background
+    rect(-40, 1, 26, 20, 20, "GW");
+
+    // mouth
+    rect(-38, 3, 22, 2, 5, "5%");
+
+    // mouth line
+    for(int i = -38; i < - 15; i ++)
+    {
+        point(i, 4, 0, "64");
+    }
+
+    // left eye
+    rect(-38, 10, 8, 8, 27, " #");
+    rect(-37, 11, 6, 6, 26, "B0");
+    point(-32, 16, 27, " #");
+
+    // right eye
+    rect(-24, 10, 8, 8, 27, " #");
+    rect(-23, 11, 6, 6, 26, "B0");
+    point(-18, 16, 27, " #");
+
+    // nose line
+    for(int i = 7; i < 19; i++)
+    {
+        point(-27, i, 26, "B0");
+    }
+
+    // nose body
+    for(int i = -29; i < -24; i++)
+    {
+        point(i, 7, 22, "NS");
+        point(i, 8, 22, "NS");
+    }
+
+    // hair
+    for(int i = -40; i < -13; i++)
+    {
+        point(i, 22, 15, "NS");
+        point(i, 23, 15, "NS");
+    }
+}
+#+end_src
+
+* first main
+#+begin_src c
+    rect(-60, 0, 120, 30 , 10, ". "); // yellow starry night
+
+    circle(0, 0, 12, 10, "W1"); // sun
+    circle(38,  14, 8, 18, "xz"); // moon
+    
+    cross(0, 0); // centre cross
+
+    func(sin_function, 1, "GO");
+    func(cos_function, 2, "PO");
+
+    
+    rect(15, 15, 5, 5, 03, "DE");
+    
+    rect_outline(-15, -15, 10, 10, 14, "FX");
+#+end_src
