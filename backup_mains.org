@@ -55,7 +55,6 @@ void draw_face(void)
     circle(0, 0, 12, 10, "W1"); // sun
     circle(38,  14, 8, 18, "xz"); // moon
     
-    cross(0, 0); // centre cross
 
     func(sin_function, 1, "GO");
     func(cos_function, 2, "PO");
@@ -64,4 +63,20 @@ void draw_face(void)
     rect(15, 15, 5, 5, 03, "DE");
     
     rect_outline(-15, -15, 10, 10, 14, "FX");
+#+end_src
+* custom window (not used anymore. program just uses stdscr)
+#+begin_src c
+    // create window pointer
+    WINDOW* win = newwin(10, 20, 10, 10);
+
+    // handle malloc error
+    if(win == NULL) return EXIT_FAILURE;
+
+    // refresh window
+    wrefresh(win);
+
+    //free memory
+    free(win);
+
+
 #+end_src

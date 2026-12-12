@@ -55,19 +55,7 @@ int main(void)
     // init colour or handle no colour error
     if(init_colour() == FAIL) return EXIT_FAILURE;
 
-    // create window pointer
-    WINDOW* win = newwin(10, 20, 10, 10);
-
-    // handle malloc error
-    if(win == NULL) return EXIT_FAILURE;
     
-    // refresh main screen to match whats in memory
-    // equiv wrefresh(stdscr)
-    refresh();
-
-    // refresh window
-    wrefresh(win);
-
     cross(0, 0); // centre cross
 
     const int MIN_X = -53;
@@ -78,11 +66,7 @@ int main(void)
         rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "FX");
     }
     
-    // refresh window
-    wrefresh(win);
-
-    // refresh main screen to match whats in memory
-    // equiv wrefresh(stdscr)
+    // refresh main screen to match memory. equivalent to  wrefresh(stdscr);
     refresh();
 
     // wait for keypress - returns int value of key
@@ -90,9 +74,6 @@ int main(void)
 
     // end ncurses
     endwin();
-
-    //free memory
-    free(win);
 
     // exit program
     return EXIT_SUCCESS;
