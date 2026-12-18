@@ -58,13 +58,27 @@ int main(void)
     
     cross(0, 0); // centre cross
 
+/*
     const int MIN_X = -53;
     const int MAX_X = 53;
 
+    // weird rect_outline glitch
     for(int i = MIN_X; i < MAX_X; i++)
     {
-        rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "FX");
+        if(i % 2 == 0)
+        {
+            rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "FX");
+        }
+        else
+        {
+            rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "EP");
+        }
     }
+*/
+
+    func(sin_function, 1, "GO");
+    func(cos_function, 2, "PO");
+
     
     // refresh main screen to match memory. equivalent to  wrefresh(stdscr);
     refresh();

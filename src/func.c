@@ -10,11 +10,12 @@
 #define FAIL -1
 #define SUCCESS 0
 
+
 // create routine in memory
-Func* func_create(double (*func) (double x), int colour, const char* str)
+Func* func_create(Function function, int colour, const char* str)
 {
     // handle NULL function error
-    if(func == NULL) return NULL;
+    if(function == NULL) return NULL;
 
     // handle invalid colour error
     if(colour < 1) return NULL;
@@ -23,23 +24,23 @@ Func* func_create(double (*func) (double x), int colour, const char* str)
     if(str == NULL) return NULL;
 
     // create pointer
-    Func* function = malloc(sizeof(Func));
+    Func* func = malloc(sizeof(Func));
 
     // handle malloc error 
-    if(function == NULL) return NULL;
+    if(func == NULL) return NULL;
 
     // assign data
-    function->func = func;
-    function->colour = colour;
-    function->str = strdup(str);
+    func->func = function;
+    func->colour = colour;
+    func->str = strdup(str);
 
     // exit
-    return function;
+    return func;
 }
 
 
 // set function pointer of func to be printed
-int func_set_func(Func* func, double (*function) (double x))
+int func_set_func(Func* func, Function function)
 {
     // handle NULL pointer error
     if (func == NULL) return FAIL;
@@ -87,7 +88,6 @@ int func_set_str(Func* func, const char* str)
     return SUCCESS;
 }
 
-
 // draw on ncurse screen
 int func_refresh(const Func* func)
 {
@@ -114,7 +114,7 @@ int func_refresh(const Func* func)
 }
 
 // create, refresh then destroy (drawn on the screen)
-int func(double (*func)(double x), int colour, const char *str)
+int func(Function function, int colour, const char *str)
 {
     // handle invalid colour error
      if (colour < 1) return FAIL;
@@ -123,18 +123,18 @@ int func(double (*func)(double x), int colour, const char *str)
     if (str == NULL) return FAIL;
     
     // create pointer
-    Func *function = func_create(func, colour, str);
+    Func *func = func_create(function, colour, str);
 
     // handle malloc error
-    if (function == NULL) return FAIL;
+    if (func == NULL) return FAIL;
 
     // draw to screen
-    func_refresh(function);
+    func_refresh(func);
 
     // free memory
-    free(function->str);
-    free(function);
-    function = NULL;
+    free(func->str);
+    free(func);
+    func = NULL;
 
     // exit
     return SUCCESS;
