@@ -23,13 +23,19 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
     // handle malloc error
     if (rect == NULL) return NULL;
 
+      // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return NULL;
+
     // assign data
     rect->x = x;
     rect->y = y;
     rect->width = width;
     rect->height = height;
     rect->colour = colour;
-    rect->str = strdup(str);
+    rect->str = new_str;
 
     //exit
     return rect;
@@ -56,9 +62,18 @@ int rect_set_str(Rect *rect, const char *str)
 
     // handle NULL str error
     if(str == NULL) return FAIL;
+  
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return FAIL;
+
+    // destroy previous string memory
+    free(rect->str);
 
     // assign data
-    rect->str = strdup(str);
+    rect->str = new_str;
 
     //exit
     return SUCCESS;

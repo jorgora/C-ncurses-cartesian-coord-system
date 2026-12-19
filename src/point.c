@@ -23,35 +23,33 @@ Point *point_create(int x, int y, int colour, const char *str)
     // handle malloc error
     if (point == NULL) return NULL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return NULL;
+
     // assign data
     point->x = x;
     point->y = y;
     point->colour = colour;
-    point->str = strdup(str);
+    point->str = new_str;
 
     // exit
     return point;
 }
 
-// create routine for memory
-// I made this for number line, which isn't work yet
-// review. I need to be able to print numbers
-Point* point_create_int(int x, int y, int colour, int str)
+// create routine for memory where the string is a number
+Point* point_create_int(int x, int y, int colour, int value)
 {
-    // create pointer
-    Point *point = malloc(sizeof(Point));
+    // buffer to store string
+    char buffer[32];
 
-    // handle malloc error
-    if (point == NULL) return NULL;
+    // convert int to string
+    snprintf(buffer, sizeof(buffer), "%d", value);
 
-    // assign data
-    point->x = x;
-    point->y = y;
-    point->colour = colour;
-    point->str = (char*) str;
-
-    // exit
-    return point;
+  // exit 
+    return point_create(x, y, colour, buffer);
 }
 
 // move current coordinate by amount
@@ -105,8 +103,17 @@ int point_set_str(Point* point, const char* str)
     // handle NULL str error
     if(str == NULL) return FAIL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return FAIL;
+
+    // destroy previous string memory
+    free(point->str);
+
     // assign data
-    point->str = strdup(str);
+    point->str = new_str;
 
     //exit
     return SUCCESS;

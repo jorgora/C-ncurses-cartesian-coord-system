@@ -54,10 +54,10 @@ int circle_refresh(const Circle* circle)
     if (circle == NULL) return FAIL;
 
     // for circle radius x
-    for(int i = circle->x - circle->radius; i < circle->x + circle->radius; i++)
+    for(int i = circle->x - circle->radius; i <= circle->x + circle->radius; i++)
     {
         // for circle radius y
-        for(int j = circle->y - circle->radius; j <  circle->y + circle->radius; j++)
+        for(int j = circle->y - circle->radius; j <=  circle->y + circle->radius; j++)
         {
             // if point within the circle
             if(circle_has_coordinate(circle, i, j))

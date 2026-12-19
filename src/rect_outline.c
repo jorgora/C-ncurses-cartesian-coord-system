@@ -24,15 +24,21 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
     // handle malloc error
     if (rect_outline == NULL) return NULL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return NULL;
+
     // assign data
     rect_outline->x = x;
     rect_outline->y = y;
     rect_outline->width = width;
     rect_outline->height = height;
     rect_outline->colour = colour;
-    rect_outline->str = strdup(str);
+    rect_outline->str = new_str;
 
-    //exit
+    // exit
     return rect_outline;
 }
 
@@ -58,8 +64,17 @@ int rect_outline_set_str(Rect_Outline *rect_outline, const char *str)
     // handle NULL str error
     if(str == NULL) return FAIL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return FAIL;
+
+    // destroy previous string memory
+    free(rect_outline->str);
+
     // assign data
-    rect_outline->str = strdup(str);
+    rect_outline->str = new_str;
 
     //exit
     return SUCCESS;
@@ -78,7 +93,7 @@ int rect_outline_refresh(Rect_Outline *rect_outline)
         for(int j = rect_outline->y; j < (rect_outline->y + rect_outline->height + 1); j++)
         {
             // if it is at the edge of the square (hideous)
-            if(i == rect_outline->x || i == rect_outline->x + rect_outline->height || j == rect_outline->y || j == rect_outline->y + rect_outline->height)
+            if(i == rect_outline->x || i == rect_outline->x + rect_outline->width || j == rect_outline->y || j == rect_outline->y + rect_outline->height)
             {
             // draw points
                 point(i, j, rect_outline->colour, rect_outline->str);

@@ -15,7 +15,7 @@
 #define SUCCESS 0
 #define FAIL -1
 
-
+// math functions
 double sin_function(double x)
 {
  return sin(x/10) * 10; 
@@ -55,30 +55,12 @@ int main(void)
     // init colour or handle no colour error
     if(init_colour() == FAIL) return EXIT_FAILURE;
 
-    
-    cross(0, 0); // centre cross
+    // centre cross
+    cross(0, 0);
 
-/*
-    const int MIN_X = -53;
-    const int MAX_X = 53;
-
-    // weird rect_outline glitch
-    for(int i = MIN_X; i < MAX_X; i++)
-    {
-        if(i % 2 == 0)
-        {
-            rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "FX");
-        }
-        else
-        {
-            rect_outline(i, i, abs(i) % 25, sin(i) * 25, abs(i) % 25, "EP");
-        }
-    }
-*/
-
+    // math functions
     func(sin_function, 1, "GO");
     func(cos_function, 2, "PO");
-
     
     // refresh main screen to match memory. equivalent to  wrefresh(stdscr);
     refresh();
@@ -92,5 +74,3 @@ int main(void)
     // exit program
     return EXIT_SUCCESS;
 }
-
-

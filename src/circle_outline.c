@@ -24,14 +24,20 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
     Circle_Outline* circle_outline = malloc(sizeof(Circle_Outline));
     
     // handle malloc error 
-    if(circle_outline== NULL) return NULL;
+    if(circle_outline == NULL) return NULL;
+
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return NULL;
 
     // assign data 
     circle_outline->x = x;
     circle_outline->y = y;
     circle_outline->radius = radius;
     circle_outline->colour = colour;
-    circle_outline->str = strdup(str);
+    circle_outline->str = new_str;
 
     // exit
     return circle_outline;

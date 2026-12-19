@@ -29,10 +29,16 @@ Func* func_create(Function function, int colour, const char* str)
     // handle malloc error 
     if(func == NULL) return NULL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return NULL;
+
     // assign data
     func->func = function;
     func->colour = colour;
-    func->str = strdup(str);
+    func->str = new_str;
 
     // exit
     return func;
@@ -81,8 +87,17 @@ int func_set_str(Func* func, const char* str)
     // handle NULL str error
     if(str == NULL) return FAIL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+    // handle string allocation error
+    if (new_str == NULL) return FAIL;
+
+    // destroy previous string memory
+    free(func->str);
+
     // assign data
-    func->str = strdup(str);
+    func->str = new_str;
 
     // exit
     return SUCCESS;
