@@ -25,6 +25,7 @@ Cross* cross_create(int x, int y, int colour)
     cross->x = x;
     cross->y = y;
     cross->colour = colour;
+    cross->str = "--";
 
     // exit
     return cross;
@@ -44,66 +45,99 @@ int cross_set(Cross* cross, int x, int y)
     return SUCCESS;
 }
 
-// create, refresh then destroy (drawn on the screen)
-int cross(int x, int y)
+// move current coordinate by amount
+int cross_move(Cross *cross, int x, int y)
 {
-    #define CROSS_HORIZ_STR "#"
-    #define CROSS_CENTRE_STR "X"
+    // handle NULL pointer error
+    if (cross == NULL) return FAIL;
 
-    //get maximums from screen size (it updates the vars)
-    int max_y = 0;
-    int max_x = 0;
-    getmaxyx(stdscr, max_y, max_x);
-
-    // VERTICAL
-    // for each Y 
-    for(size_t i = 0; i < (size_t)max_y; i++)
-    {
-        // calculate cartesian Y grid number
-        int num_to_print = abs((int)-i + (max_y/2));
-        
-        //if 10 or greater, move 1 to the left so matches up 
-        if(num_to_print < 10)
-        {
-            mvprintw(i, (max_x / 2) + (x * 2),  "%d", num_to_print);
-        }
-        else
-        {
-            mvprintw(i, (max_x / 2) + (x * 2)-1,  "%d", num_to_print);            
-        }
-    }
-
-    // HORIZONTAL
-    // for each X
-    for(int i = 0; i < max_x; i++)
-    {
-        // calculate cartesian Y grid number
-        int num_to_print = abs((int)-i + (max_x/2)) / 2;
-
-        // if X is equal
-        if(i % 2 == 0)
-        {
-            // if grid number is less than 10
-            if(num_to_print < 10)
-            {
-                mvprintw((max_y / 2) - y, i, "%d", num_to_print);
-            }
-            else
-            { 
-                mvprintw((max_y / 2) - y, i, "%d", num_to_print);
-                mvprintw((max_y / 2) - y+1, i, "%d", num_to_print % 10);
-            }
-        }
-        else
-        {
-            mvprintw((max_y / 2) - y, i, "-");      
-        }
-        
-    }
-
-    mvprintw((max_y / 2) - y, (max_x / 2) + (x*2), "0");
+    // assign data
+    cross->x += x;
+    cross->y += y;
 
     // exit
     return SUCCESS;
 }
 
+// set colour to be printed
+int cross_set_colour(Cross* cross, int colour)
+{
+    // handle NULL pointer error
+    if (cross == NULL) return FAIL;
+
+    // handle invalid colour error
+    if (colour < 1) return FAIL;
+
+    // assign data
+    cross->colour = colour;
+
+    // exit
+    return SUCCESS;
+}
+
+// draw to ncurses screen
+int cross_refresh(Cross* cross)
+{
+    if (cross == NULL) return FAIL;
+
+    // get terminal dimensions
+    int rows = 0;
+    int cols = 0;
+
+    getmaxyx(stdscr, rows, cols);
+
+    if (cols < 2) return FAIL;
+
+    // calculate Cartesian boundaries
+    int min_x = -(cols / 2) / 2;
+    int max_x = (cols - 2 - cols / 2) / 2;
+
+    int min_y = (rows / 2) - rows + 1;
+    int max_y = rows / 2;
+
+    // VERTICAL AXIS
+    for (int y = min_y; y <= max_y; y++)
+    {
+        int value = abs(y - cross->y);
+        point_int(cross->x, y, cross->colour, value);
+    }
+
+    // HORIZONTAL AXIS
+    for (int x = min_x; x <= max_x; x++)
+    {
+        int value = abs(x - cross->x);
+
+        if (value < 10)
+        {
+          point_int(x, cross->y, cross->colour, value);
+        }
+        else if (value < 100)
+        {
+            int tens = value / 10;
+            int units = value % 10;
+
+            point_int(x, cross->y, cross->colour, tens);
+
+            if (cross->y > min_y)
+            {
+              point_int(x, cross->y - 1, cross->colour, units);
+            }
+        }
+    }
+
+    return SUCCESS;
+}
+
+// create, refresh then destroy
+int cross(int x, int y, int colour)
+{
+    Cross* cross = cross_create(x, y, colour);
+
+    if (cross == NULL) return FAIL;
+
+    int result = cross_refresh(cross);
+
+    free(cross);
+
+    return result;
+}

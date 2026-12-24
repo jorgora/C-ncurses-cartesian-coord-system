@@ -8,17 +8,23 @@
 #define FAIL -1
 #define SUCCESS 0
 
+#define VALID_COLOUR 1
+#define INVALID_COLOUR -1
+
+#define VALID_STRING "tt"
+
+
 static void test_point_create_success(void** state)
 {
     // create pointer
-    Point* point = point_create(10, 11, 1, "tt" );
+    Point* point = point_create(10, 11, VALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_non_null(point);
     assert_int_equal(point->x, 10);
     assert_int_equal(point->y, 11);
-    assert_int_equal(point->colour, 1);
-    assert_string_equal(point->str, "tt");
+    assert_int_equal(point->colour, VALID_COLOUR);
+    assert_string_equal(point->str, VALID_STRING);
 
     // free memory
     free(point->str);
@@ -29,7 +35,7 @@ static void test_point_create_success(void** state)
 static void test_point_create_invalid_colour_fail(void** state)
 {
     // create pointer
-    Point* point = point_create(10, 11, -1, "tt" );
+    Point* point = point_create(10, 11, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_null(point);
@@ -38,7 +44,7 @@ static void test_point_create_invalid_colour_fail(void** state)
 static void test_point_create_null_str_fail(void** state)
 {
     // create pointer
-    Point* point = point_create(10, 11, 1, NULL);
+    Point* point = point_create(10, 11, VALID_COLOUR, NULL);
 
     // make assertions
     assert_null(point);
@@ -47,7 +53,7 @@ static void test_point_create_null_str_fail(void** state)
 static void test_point_move_success(void** state)
 {
     // create pointer
-    Point* point = point_create(10, 20, 1, "tt");
+    Point* point = point_create(10, 20, VALID_COLOUR, VALID_STRING);
 
     // run function
     int return_code = point_move(point, 5, -5);
@@ -83,7 +89,7 @@ static void test_point_move_null_fail(void** state)
 static void test_point_set_success(void** state)
 {
     // create pointer
-    Point* point = point_create(10, 20, 4, "tt");
+    Point* point = point_create(10, 20, VALID_COLOUR, VALID_STRING);
 
     // run function
     int return_code = point_set(point, 30, -30);
@@ -128,7 +134,7 @@ static void test_point_refresh_null_fail(void** state)
 static void test_point_invalid_colour_fail(void** state)
 {
     // run function
-    int return_code = point(10, 11, -1, "tt" );
+    int return_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_int_equal(return_code, FAIL);
@@ -137,7 +143,7 @@ static void test_point_invalid_colour_fail(void** state)
 static void test_point_null_str_fail(void** state)
 {
     // run function
-    int return_code = point(10, 11, 1, NULL);
+    int return_code = point(10, 11, VALID_COLOUR, NULL);
 
     // make assertions
     assert_int_equal(return_code, FAIL);

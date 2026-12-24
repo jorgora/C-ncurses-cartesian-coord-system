@@ -87,10 +87,10 @@ int rect_outline_refresh(Rect_Outline *rect_outline)
     if (rect_outline == NULL) return FAIL;
 
     // for rect_outline width
-    for(int i = rect_outline->x; i < (rect_outline->x + rect_outline->width + 1); i++)
+    for(int i = rect_outline->x; i < (rect_outline->x + rect_outline->width); i++)
     {
         // for rect_outline height
-        for(int j = rect_outline->y; j < (rect_outline->y + rect_outline->height + 1); j++)
+        for(int j = rect_outline->y; j < (rect_outline->y + rect_outline->height); j++)
         {
             // if it is at the edge of the square (hideous)
             if(i == rect_outline->x || i == rect_outline->x + rect_outline->width || j == rect_outline->y || j == rect_outline->y + rect_outline->height)

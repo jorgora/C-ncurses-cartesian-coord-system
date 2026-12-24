@@ -1,0 +1,50 @@
+.DS_Store
+.idea
+*.log
+tmp/
+
+*.tern-port
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.npm
+.eslintcache# Compiled object files
+*.o
+
+# Compiler-generated dependency files
+*.d
+
+# Main executable
+/cartesian-c-ncurses
+
+# Compiled test executables
+/tests/test_*
+!/tests/test_*.c
+
+# Debugging and profiling files
+*.core
+core
+vgcore.*
+gmon.out
+*.profraw
+*.profdata
+
+# Code coverage
+*.gcno
+*.gcda
+*.gcov
+
+# Emacs temporary and backup files
+*~
+\#*\#
+.\#*
+.dir-locals-2.el
+
+# Clang tooling cache
+.cache/
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

@@ -10,7 +10,6 @@
 #define FAIL -1
 #define SUCCESS 0
 
-
 // create routine in memory
 Func* func_create(Function function, int colour, const char* str)
 {
@@ -43,7 +42,6 @@ Func* func_create(Function function, int colour, const char* str)
     // exit
     return func;
 }
-
 
 // set function pointer of func to be printed
 int func_set_func(Func* func, Function function)
@@ -115,10 +113,10 @@ int func_refresh(const Func* func)
     getmaxyx(stdscr, max_y, max_x);
 
     // what is the minimum X (set to -100 to be well off screen) (consider changing)
-    #define NEGATIVE_X_MINIMUM  -100
+    #define NEGATIVE_X_MINIMUM  -159
     
     // from defined minimum to screen maximum
-    for(int i = NEGATIVE_X_MINIMUM; i < max_x; i++)
+    for(int i = NEGATIVE_X_MINIMUM; i <= max_x; i++)
     {
         // draw points
         point(i, floor(func->func(i)), func->colour, func->str);   

@@ -39,7 +39,7 @@ Point *point_create(int x, int y, int colour, const char *str)
     return point;
 }
 
-// create routine for memory where the string is a number
+// create routine for memory with int value instead of str
 Point* point_create_int(int x, int y, int colour, int value)
 {
     // buffer to store string
@@ -80,12 +80,14 @@ int point_set(Point *point, int x, int y)
     return SUCCESS;
 }
 
-
 // set colour to be printed
 int point_set_colour(Point* point, int colour)
 {
     // handle NULL pointer error
     if (point == NULL) return FAIL;
+
+    // handle invalid colour error
+     if (colour < 1) return FAIL;
 
     // assign data
     point->colour = colour;
@@ -165,6 +167,29 @@ int point(int x, int y, int colour, const char *str)
     free(point->str);
     free(point);
     point = NULL;
+
+    // exit
+    return SUCCESS;
+}
+
+int point_int(int x, int y, int colour, int value)
+{
+    // handle invalid colour error
+    if (colour < 1) return FAIL;
+
+    // create pointer
+    Point *point_int = point_create_int(x, y, colour, value);
+
+    // handle malloc error
+    if (point_int == NULL) return FAIL;
+
+    // draw to screen
+    point_refresh(point_int);
+
+    // free memory
+    free(point_int->str);
+    free(point_int);
+    point_int = NULL;
 
     // exit
     return SUCCESS;

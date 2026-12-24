@@ -8,6 +8,12 @@
 #define FAIL -1
 #define SUCCESS 0
 
+#define VALID_COLOUR 1
+#define INVALID_COLOUR -1
+
+#define VALID_STRING "tt"
+
+
 double square(double x)
 {
     return x * x; 
@@ -17,12 +23,12 @@ double square(double x)
 static void test_func_create_success(void** state)
 {
     // create pointer
-    Func* func = func_create(square, 1, "tt" );
+    Func* func = func_create(square, VALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_non_null(func);
-    assert_int_equal(func->colour, 1);
-    assert_string_equal(func->str, "tt");
+    assert_int_equal(func->colour, VALID_COLOUR);
+    assert_string_equal(func->str, VALID_STRING);
 
     // free memory
     free(func->str);
@@ -33,7 +39,7 @@ static void test_func_create_success(void** state)
 static void test_func_create_invalid_colour_fail(void** state)
 {
     // create pointer
-    Func* func = func_create(square, -1, "tt");
+    Func* func = func_create(square, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_null(func);
@@ -42,7 +48,7 @@ static void test_func_create_invalid_colour_fail(void** state)
 static void test_func_create_null_str_fail(void** state)
 {
     // create pointer
-    Func* func = func_create(square, 1, NULL);
+    Func* func = func_create(square, VALID_COLOUR, NULL);
 
     // make assertions
     assert_null(func);

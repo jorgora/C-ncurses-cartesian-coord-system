@@ -8,19 +8,25 @@
 #define FAIL -1
 #define SUCCESS 0
 
+#define VALID_COLOUR 1
+#define INVALID_COLOUR -1
+
+#define VALID_STRING "tt"
+
+
 // ensure points get created
 static void test_circle_create_success(void** state)
 {
     // create pointer
-    Circle* circle = circle_create(10, 11, 12, 1, "tt" );
+    Circle* circle = circle_create(10, 11, 12, VALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_non_null(circle);
     assert_int_equal(circle->x, 10);
     assert_int_equal(circle->y, 11);
     assert_int_equal(circle->radius, 12);
-    assert_int_equal(circle->colour, 1);
-    assert_string_equal(circle->str, "tt");
+    assert_int_equal(circle->colour, VALID_COLOUR);
+    assert_string_equal(circle->str, VALID_STRING);
 
     // free memory
     free(circle->str);
@@ -32,7 +38,7 @@ static void test_circle_create_success(void** state)
 static void test_circle_create_invalid_colour_fail(void** state)
 {
     // create pointer
-    Circle* circle = circle_create(10, 20, 4, -1, "tt");
+    Circle* circle = circle_create(10, 20, 4, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
     assert_null(circle);
@@ -41,7 +47,7 @@ static void test_circle_create_invalid_colour_fail(void** state)
 static void test_circle_create_null_str_fail(void** state)
 {
     // create pointer
-    Circle* circle = circle_create(10, 20, 4, 1, NULL);
+    Circle* circle = circle_create(10, 20, 4, VALID_COLOUR, NULL);
 
     // make assertions
     assert_null(circle);

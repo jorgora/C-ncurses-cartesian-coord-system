@@ -82,14 +82,41 @@ int rect_set_str(Rect *rect, const char *str)
 // draw to ncurses screen
 int rect_refresh(const Rect *rect)
 {
+    int x_direction = 1;
+    int y_direction = 1;
+
+    // determine drawing direction
+    if (rect->width < 0)
+    {
+        x_direction = -1;
+    }
+
+    if (rect->height < 0)
+    {
+        y_direction = -1;
+    }
+
     // handle NULL pointer error
     if (rect == NULL) return FAIL;
 
     // for rect width
-    for(int i = rect->x; i < (rect->x + rect->width + 1); i++)
+    for (int i = 0; i < abs(rect->width); i++)
     {
         // for rect height
-        for(int j = rect->y; j < (rect->y + rect->height + 1); j++)
+        for (int j = 0; j < abs(rect->height); j++)
+        {
+            int x = rect->x + (i * x_direction);
+            int y = rect->y + (j * y_direction);
+
+            point(x, y, rect->colour, rect->str);
+        }
+    }
+
+    // for rect width
+    for(int i = rect->x; i < (rect->x + rect->width); i++)
+    {
+        // for rect height
+        for(int j = rect->y; j < (rect->y + rect->height); j++)
         {
             // draw points
             point(i, j, rect->colour, rect->str);

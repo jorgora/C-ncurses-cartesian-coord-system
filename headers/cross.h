@@ -25,7 +25,7 @@ int cross_refresh(Cross* cross);
 // set colour to be printed
 int cross_set_colour(Cross* cross, int colour);
 
-// this needs update. it doesn't use the point object
-int cross(int x, int y);
+// create, refresh, then destory (drawn on the screen)
+int cross(int x, int y, int colour);
 
-#endif // CROSS_H_
+#endif

@@ -26,5 +26,4 @@ int rect_outline_refresh(Rect_Outline* rect);
 // create, refresh then destroy (drawn to screen)
 int rect_outline(int x, int y, int width, int height, int colour, const char* str);
 
-
 #endif // RECT_OUTLINE_H_
