@@ -32,10 +32,15 @@ Func* func_create(Function function, int colour, const char* str)
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return NULL;
+    if (new_str == NULL)
+    {
+        free(func);
+        return NULL;
+    }
+
 
     // assign data
-    func->func = function;
+    func->function = function;
     func->colour = colour;
     func->str = new_str;
 
@@ -53,7 +58,7 @@ int func_set_func(Func* func, Function function)
     if (function == NULL) return FAIL;
 
     // assign data
-    func->func = function;
+    func->function = function;
 
     // exit
     return SUCCESS;
@@ -119,7 +124,7 @@ int func_refresh(const Func* func)
     for(int i = NEGATIVE_X_MINIMUM; i <= max_x; i++)
     {
         // draw points
-        point(i, floor(func->func(i)), func->colour, func->str);   
+        point(i, floor(func->function(i)), func->colour, func->str);   
     }
 
     // exit

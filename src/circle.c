@@ -25,12 +25,22 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
     // handle malloc error 
     if(circle== NULL) return NULL;
 
+    // create new string
+    char* new_str = strdup(str);
+
+      // handle string allocation error
+    if (new_str == NULL)
+    {
+        free(circle);
+        return NULL;
+    }
+
     // assign data 
     circle->x = x;
     circle->y = y;
     circle->radius = radius;
     circle->colour = colour;
-    circle->str = strdup(str);
+    circle->str = new_str;
 
     // exit
     return circle;

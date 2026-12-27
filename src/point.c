@@ -27,8 +27,12 @@ Point *point_create(int x, int y, int colour, const char *str)
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return NULL;
-
+    if (new_str == NULL)
+    {
+        free(point);
+        return NULL;
+    }
+        
     // assign data
     point->x = x;
     point->y = y;

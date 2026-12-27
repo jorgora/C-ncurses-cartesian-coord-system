@@ -46,7 +46,7 @@ static void test_rect_outline_create_invalid_colour_fail(void** state)
 static void test_rect_outline_create_null_str_fail(void** state)
 {
     // create pointer
-    Rect_Outline* rect_outline = rect_outline_create(10, 11, 12, 13, VALID_COLOUR, VALID_STRING);
+    Rect_Outline* rect_outline = rect_outline_create(10, 11, 12, 13, VALID_COLOUR, NULL);
 
     // make assertions
     assert_null(rect_outline);

@@ -5,13 +5,13 @@ typedef double (*Function) (double);
 
 typedef struct
 {
-    Function func;
+    Function function;
     int colour;
     char* str;
 } Func;
 
 // create routine in memory
-Func* func_create(Function func, int colour, const char* str);
+Func* func_create(Function function, int colour, const char* str);
 
 // set function pointer of func to be printed
 int func_set_func(Func* func, Function function);
@@ -26,6 +26,6 @@ int func_set_str(Func* func, const char* str);
 int func_refresh(const Func* func);
 
 // create, refresh then destroy (drawn on the screen)
-int func(Function func, int colour, const char* str);
+int func(Function function, int colour, const char* str);
 
 #endif // FUNC_H_

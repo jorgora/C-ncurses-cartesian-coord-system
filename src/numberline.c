@@ -7,11 +7,19 @@
 //create routine in memory
 Numberline* numberline_create(int x, int y, int length, int colour)
 {
+    // create pointer
     Numberline* numberline = malloc(sizeof(Numberline));
+
+    // handle malloc error
+    if (numberline == NULL) return NULL;
+
+    // assign data
     numberline->x = x;
     numberline->y = y;
     numberline->length = length;
     numberline->colour= colour;
+
+    // exit
     return numberline;
 }
 

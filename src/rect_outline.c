@@ -19,7 +19,7 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
     if (str == NULL) return NULL;
 
     // create pointer
-    Rect_Outline *rect_outline = malloc(sizeof(Rect));
+    Rect_Outline *rect_outline = malloc(sizeof(Rect_Outline));
 
     // handle malloc error
     if (rect_outline == NULL) return NULL;
@@ -28,7 +28,11 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return NULL;
+    if (new_str == NULL)
+    {
+        free(rect_outline);
+        return NULL;
+    }
 
     // assign data
     rect_outline->x = x;

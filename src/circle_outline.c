@@ -30,7 +30,11 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return NULL;
+    if (new_str == NULL)
+    {
+        free(circle_outline);
+        return NULL;
+    }
 
     // assign data 
     circle_outline->x = x;

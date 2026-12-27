@@ -27,8 +27,12 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return NULL;
-
+    if (new_str == NULL)
+    {
+        free(rect);
+        return NULL;
+    }
+  
     // assign data
     rect->x = x;
     rect->y = y;
