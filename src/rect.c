@@ -44,14 +44,17 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
 }
 
 // destroy routine for memory 
-static void rect_destroy(Rect* rect)
+int rect_destroy(Rect* rect)
 {
-    // do nothing if already NULL
-    if(rect == NULL) return;
+    // handle NULL pointer error
+    if(rect == NULL) return FAIL;
 
     // destroy memory
     free(rect->str);
     free(rect);
+
+    // exit
+    return SUCCESS;
 }
 
 // set colour to be printed

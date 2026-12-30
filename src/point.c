@@ -49,19 +49,22 @@ Point* point_create_int(int x, int y, int colour, int value)
     // convert int to string
     snprintf(buffer, sizeof(buffer), "%d", value);
 
-  // exit 
+    // exit 
     return point_create(x, y, colour, buffer);
 }
 
 // destroy routine for memory 
-static void point_destroy(Point* point)
+int point_destroy(Point* point)
 {
-    // do nothing if already NULL
-    if(point == NULL) return;
+    // handle NULL pointer error
+    if(point == NULL) return FAIL;
 
     // destroy memory
     free(point->str);
     free(point);
+
+    // exit
+    return SUCCESS;
 }
 
 // move current coordinate by amount

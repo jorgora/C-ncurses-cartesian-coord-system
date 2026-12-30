@@ -10,8 +10,12 @@ typedef struct
     char* str;
 } Func;
 
-// create routine in memory
+// create routine for memory
 Func* func_create(Function function, int colour, const char* str);
+
+// destroy rountine for memory
+int func_destroy(Func* func);
+
 
 // set function pointer of func to be printed
 int func_set_func(Func* func, Function function);

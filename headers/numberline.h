@@ -9,10 +9,13 @@ typedef struct
     int colour;
 } Numberline;
 
-//create routine in memory
+// create routine for memory
 Numberline* numberline_create(int x, int y, int length, int colour);
 
-//draw to ncurses screen
+// destroy routine for memory
+int numberline_destroy(Numberline* numberline);
+
+// draw to ncurses screen
 int numberline_refresh(const Numberline* numberline);
 
 // create, refresh then destroy, drawn on screen

@@ -14,6 +14,9 @@ typedef struct
 // create routine for memory
 Rect* rect_create(int x, int y, int width, int height, int colour, const char* str);
 
+// destroy routine for memory
+int rect_destroy(Rect* rect);
+
 // set colour to be printed
 int rect_set_colour(Rect* rect, int colour);
 

@@ -46,14 +46,17 @@ Func* func_create(Function function, int colour, const char* str)
 }
 
 // destroy routine for memory 
-static void func_destroy(Func* func)
+int func_destroy(Func* func)
 {
-    // do nothing if already NULL
-    if(func == NULL) return;
+    // handle NULL pointer error
+    if(func == NULL) return FAIL;
 
     // destroy memory
     free(func->str);
     free(func);
+
+    // exit
+    return SUCCESS;
 }
 
 

@@ -44,14 +44,17 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
 }
 
 // destroy routine for memory 
-static void rect_outline_destroy(Rect_Outline* rect_outline)
+int rect_outline_destroy(Rect_Outline* rect_outline)
 {
-    // do nothing if already NULL
-    if(rect_outline == NULL) return;
+    // handle NULL pointer error
+    if(rect_outline == NULL) return FAIL;
 
     // destroy memory
     free(rect_outline->str);
     free(rect_outline);
+
+    // exit
+    return SUCCESS;
 }
 
 

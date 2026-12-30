@@ -14,6 +14,9 @@ typedef struct
 // create routine for memory
 Rect_Outline* rect_outline_create(int x, int y, int width, int height, int colour, const char* str);
 
+// destroy routine for memory
+int rect_outline_destroy(Rect_Outline* rect_outline);
+
 // set colour to be printed
 int rect_outline_set_colour(Rect_Outline* rect, int colour);
 

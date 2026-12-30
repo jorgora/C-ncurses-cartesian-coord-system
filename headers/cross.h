@@ -12,6 +12,9 @@ typedef struct
 // create routine for memory
 Cross* cross_create(int x, int y, int colour);
 
+// destroy routine for memory
+int cross_destroy(Cross* cross);
+
 // move current coordinate by amount
 int cross_move(Cross* cross, int x, int y);
 

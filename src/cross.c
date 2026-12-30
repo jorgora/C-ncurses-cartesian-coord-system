@@ -29,13 +29,16 @@ Cross* cross_create(int x, int y, int colour)
 }
 
 // destroy routine for memory 
-static void cross_destroy(Cross* cross)
+int cross_destroy(Cross* cross)
 {
-    // do nothing if already NULL
-    if(cross == NULL) return;
+    // handle NULL pointer error
+    if(cross == NULL) return FAIL;
 
     // destroy memory
     free(cross);
+
+    // exit
+    return SUCCESS;
 }
 
 // move to coordinate (x, y)

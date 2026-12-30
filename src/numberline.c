@@ -28,25 +28,38 @@ Numberline* numberline_create(int x, int y, int length, int colour)
 }
 
 // destroy routine for memory 
-static void numberline_destroy(Numberline* numberline)
+int numberline_destroy(Numberline* numberline)
 {
-    // do nothing if already NULL
-    if(numberline== NULL) return;
+    // handle NULL pointer error
+    if(numberline == NULL) return FAIL;
 
     // destroy memory
     free(numberline);
+
+    // exit
+    return SUCCESS;
 }
 
 //draw to ncurses screen
 int numberline_refresh(const Numberline* numberline)
 {
-    //int counter = 0;
+    // handle NULL pointer error
+    if(numberline == NULL) return FAIL;
+
+    // turn on colour
+    attron(COLOR_PAIR(numberline->colour));
     
     for(int i = numberline->x; i < (numberline->x + numberline->length + 1); i++)
     {
         point(numberline->x + i, numberline->y, numberline->colour, "0-");
         //counter++;
     }
+
+    // turn off colour
+    attroff(COLOR_PAIR(numberline->colour));
+
+    // exit
+    return SUCCESS;
 }
 
 // create, refresh then destroy, drawn on screen

@@ -49,14 +49,17 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
 }
 
 // destroy routine for memory 
-static void circle_destroy(Circle* circle)
+int circle_destroy(Circle* circle)
 {
-    // do nothing if already NULL
-    if(circle == NULL) return;
+    // handle NULL pointer error
+    if(circle == NULL) return FAIL;
 
     // destroy memory
     free(circle->str);
     free(circle);
+
+    // exit
+    return SUCCESS;
 }
 
 static int circle_has_coordinate(const Circle* circle, int x, int y)

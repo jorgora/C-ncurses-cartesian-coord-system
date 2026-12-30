@@ -15,6 +15,9 @@ Point* point_create(int x, int y, int colour, const char* str);
 // create routine for memory with int value instead of str)
 Point* point_create_int(int x, int y, int colour, int value);
 
+// destroy routine for memory
+int point_destroy(Point* point);
+
 // move current coordinate by amount
 int point_move(Point* point, int x, int y);
 

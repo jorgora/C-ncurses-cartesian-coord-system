@@ -45,14 +45,17 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
 }
 
 // destroy routine for memory 
-static void circle_outline_destroy(Circle_Outline* circle_outline)
+int circle_outline_destroy(Circle_Outline* circle_outline)
 {
-    // do nothing if already NULL
-    if(circle_outline == NULL) return;
+    // handle NULL pointer error
+    if(circle_outline == NULL) return FAIL;
 
     // destroy memory
     free(circle_outline->str);
     free(circle_outline);
+
+    // exit
+    return SUCCESS;
 }
 
 
