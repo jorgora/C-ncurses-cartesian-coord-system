@@ -150,11 +150,11 @@ int rect(int x, int y, int width, int height, int colour, const char *str)
     // draw to screen
     int result = rect_refresh(rect);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     rect_destroy(rect);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // exit
     return SUCCESS;

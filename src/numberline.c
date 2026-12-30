@@ -60,13 +60,16 @@ int numberline(int x, int y, int length, int colour)
 
     // handle malloc error
     if (numberline == NULL) return FAIL;
-
+ 
     // draw to screen
-    numberline_refresh(numberline);
+    int result = numberline_refresh(numberline);
 
     // free memory
     numberline_destroy(numberline);
-  
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
+ 
     // exit
     return SUCCESS;
 }

@@ -46,7 +46,7 @@ Func* func_create(Function function, int colour, const char* str)
 }
 
 // destroy routine for memory 
-void func_destroy(Func* func)
+static void func_destroy(Func* func)
 {
     // do nothing if already NULL
     if(func == NULL) return;
@@ -133,7 +133,7 @@ int func_refresh(const Func* func)
     for(int i = NEGATIVE_X_MINIMUM; i <= max_x; i++)
     {
         // draw points
-        point(i, floor(func->function(i)), func->colour, func->str);   
+        point(i, (int)floor(func->function(i)), func->colour, func->str);   
     }
 
     // exit
@@ -158,11 +158,11 @@ int func(Function function, int colour, const char *str)
     // draw to screen
     int result = func_refresh(func);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     func_destroy(func);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // exit
     return SUCCESS;

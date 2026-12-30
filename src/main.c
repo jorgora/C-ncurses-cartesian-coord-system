@@ -16,18 +16,18 @@
 #define FAIL -1
 
 // math functions
-double sin_function(double x)
+static double sin_function(double x)
 {
  return sin(x/10) * 10; 
 }
 
-double cos_function(double x)
+static double cos_function(double x)
 {
  return cos(x/10) * 10; 
 }
 
 // initialise colours
-int init_colour(void)
+static int init_colour(void)
 {
     // handle no colour error
     if(!has_colors())
@@ -76,7 +76,7 @@ int main(void)
 
     // math functions
     func(sin_function, 1, "GO");
-    //func(cos_function, 2, "PO");
+    func(cos_function, 2, "PO");
 
     
     // refresh main screen to match memory. equivalent to  wrefresh(stdscr);

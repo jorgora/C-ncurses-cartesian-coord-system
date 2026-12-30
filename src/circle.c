@@ -59,7 +59,7 @@ static void circle_destroy(Circle* circle)
     free(circle);
 }
 
-int circle_has_coordinate(const Circle* circle, int x, int y)
+static int circle_has_coordinate(const Circle* circle, int x, int y)
 {
      // handle NULL pointer error
     if (circle == NULL) return false;
@@ -114,13 +114,12 @@ int circle(int x, int y, int radius, int colour, const char *str)
     // draw to screen
     int result = circle_refresh(circle);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     circle_destroy(circle);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // exit
     return SUCCESS;
 }
-

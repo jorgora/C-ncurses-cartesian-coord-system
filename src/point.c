@@ -199,11 +199,11 @@ int point_int(int x, int y, int colour, int value)
     // draw to screen
     int result = point_refresh(point_int);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     point_destroy(point_int);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // exit
     return SUCCESS;

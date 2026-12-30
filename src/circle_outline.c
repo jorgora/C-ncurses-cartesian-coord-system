@@ -56,7 +56,7 @@ static void circle_outline_destroy(Circle_Outline* circle_outline)
 }
 
 
-int circle_outline_has_coordinate(const Circle_Outline* circle_outline, int x, int y)
+static int circle_outline_has_coordinate(const Circle_Outline* circle_outline, int x, int y)
 {
      // handle NULL pointer error
     if (circle_outline == NULL) return FAIL;
@@ -113,12 +113,11 @@ int circle_outline(int x, int y, int radius, int colour, const char *str)
     // draw to screen
     int result = circle_outline_refresh(circle_outline);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     circle_outline_destroy(circle_outline);
 
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
     // exit
     return SUCCESS;
 }

@@ -144,11 +144,11 @@ int cross(int x, int y, int colour)
 
     int result = cross_refresh(cross);
 
-    // handle refresh fail
-    if (result == FAIL) return FAIL;
-
     // free memory
     cross_destroy(cross);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // exit
     return SUCCESS;
