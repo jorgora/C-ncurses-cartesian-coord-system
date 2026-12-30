@@ -3,10 +3,7 @@
 #include <string.h>
 
 #include "../headers/point.h"
-
-// exit codes
-#define SUCCESS 0
-#define FAIL -1
+#include "../headers/exit_codes.h"
 
 // create routine for memory
 Point *point_create(int x, int y, int colour, const char *str)
@@ -54,6 +51,17 @@ Point* point_create_int(int x, int y, int colour, int value)
 
   // exit 
     return point_create(x, y, colour, buffer);
+}
+
+// destroy routine for memory 
+static void point_destroy(Point* point)
+{
+    // do nothing if already NULL
+    if(point == NULL) return;
+
+    // destroy memory
+    free(point->str);
+    free(point);
 }
 
 // move current coordinate by amount
@@ -165,13 +173,14 @@ int point(int x, int y, int colour, const char *str)
     if (point == NULL) return FAIL;
 
     // draw to screen
-    point_refresh(point);
+    int result = point_refresh(point);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(point->str);
-    free(point);
-    point = NULL;
-
+    point_destroy(point);
+  
     // exit
     return SUCCESS;
 }
@@ -188,12 +197,13 @@ int point_int(int x, int y, int colour, int value)
     if (point_int == NULL) return FAIL;
 
     // draw to screen
-    point_refresh(point_int);
+    int result = point_refresh(point_int);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(point_int->str);
-    free(point_int);
-    point_int = NULL;
+    point_destroy(point_int);
 
     // exit
     return SUCCESS;

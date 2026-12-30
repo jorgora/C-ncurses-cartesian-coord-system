@@ -6,10 +6,7 @@
 
 #include "../headers/circle_outline.h"
 #include "../headers/point.h"
-
-// exit codes
- #define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 //create routine in memory
 Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, const char* str)
@@ -47,6 +44,18 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
     return circle_outline;
 }
 
+// destroy routine for memory 
+static void circle_outline_destroy(Circle_Outline* circle_outline)
+{
+    // do nothing if already NULL
+    if(circle_outline == NULL) return;
+
+    // destroy memory
+    free(circle_outline->str);
+    free(circle_outline);
+}
+
+
 int circle_outline_has_coordinate(const Circle_Outline* circle_outline, int x, int y)
 {
      // handle NULL pointer error
@@ -73,9 +82,6 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
             // if point within the circle outline
             if(circle_outline_has_coordinate(circle_outline, i, j))
             {
-                const int x_buffer_pixels = 2;
-                const int y_buffer_pixels = 2;
-                
                 if(i >= circle_outline->x + circle_outline->radius || j >= circle_outline->y + circle_outline->radius)
                 {
                     // draw points
@@ -105,12 +111,13 @@ int circle_outline(int x, int y, int radius, int colour, const char *str)
     if (circle_outline == NULL) return FAIL;
 
     // draw to screen
-    circle_outline_refresh(circle_outline);
+    int result = circle_outline_refresh(circle_outline);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(circle_outline->str);
-    free(circle_outline);
-    circle_outline = NULL;
+    circle_outline_destroy(circle_outline);
 
     // exit
     return SUCCESS;

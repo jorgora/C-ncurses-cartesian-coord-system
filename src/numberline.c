@@ -3,10 +3,14 @@
 
 #include "../headers/numberline.h"
 #include "../headers/point.h"
+#include "../headers/exit_codes.h"
 
 //create routine in memory
 Numberline* numberline_create(int x, int y, int length, int colour)
 {
+    // handle invalid colour error
+    if (colour < 1) return NULL;
+
     // create pointer
     Numberline* numberline = malloc(sizeof(Numberline));
 
@@ -23,8 +27,18 @@ Numberline* numberline_create(int x, int y, int length, int colour)
     return numberline;
 }
 
+// destroy routine for memory 
+static void numberline_destroy(Numberline* numberline)
+{
+    // do nothing if already NULL
+    if(numberline== NULL) return;
+
+    // destroy memory
+    free(numberline);
+}
+
 //draw to ncurses screen
-void numberline_refresh(Numberline* numberline)
+int numberline_refresh(const Numberline* numberline)
 {
     //int counter = 0;
     
@@ -36,17 +50,25 @@ void numberline_refresh(Numberline* numberline)
 }
 
 // create, refresh then destroy, drawn on screen
-void numberline(int x, int y, int length, int colour)
+int numberline(int x, int y, int length, int colour)
 {
+    // handle invalid colour error
+     if (colour < 1) return FAIL;
+  
     // create pointer
     Numberline *numberline = numberline_create(x, y, length, colour);
+
+    // handle malloc error
+    if (numberline == NULL) return FAIL;
 
     // draw to screen
     numberline_refresh(numberline);
 
-    // destroy pointer
-    free(numberline);
-    numberline = NULL;
+    // free memory
+    numberline_destroy(numberline);
+  
+    // exit
+    return SUCCESS;
 }
 
 

@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#include <stdbool.h>
 
 #include "../headers/point.h"
 #include "../headers/circle.h"
+#include "../headers/exit_codes.h"
 
-// exit codes
- #define FAIL -1
-#define SUCCESS 0
 
 //create routine in memory
 Circle* circle_create(int x, int y, int radius, int colour, const char* str)
@@ -18,6 +17,9 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
 
     // handle NULL str error
     if(str == NULL) return NULL;
+
+    // handle negative radius error
+    if (radius < 0) return NULL;
 
     // create pointer
     Circle* circle = malloc(sizeof(Circle));
@@ -46,10 +48,21 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
     return circle;
 }
 
+// destroy routine for memory 
+static void circle_destroy(Circle* circle)
+{
+    // do nothing if already NULL
+    if(circle == NULL) return;
+
+    // destroy memory
+    free(circle->str);
+    free(circle);
+}
+
 int circle_has_coordinate(const Circle* circle, int x, int y)
 {
      // handle NULL pointer error
-    if (circle == NULL) return FAIL;
+    if (circle == NULL) return false;
 
     int horizontal_distance_from_centre = x - circle->x;
     int vertical_distance_from_centre = y - circle->y;
@@ -99,12 +112,13 @@ int circle(int x, int y, int radius, int colour, const char *str)
     if (circle == NULL) return FAIL;
 
     // draw to screen
-    circle_refresh(circle);
+    int result = circle_refresh(circle);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(circle->str);
-    free(circle);
-    circle = NULL;
+    circle_destroy(circle);
 
     // exit
     return SUCCESS;

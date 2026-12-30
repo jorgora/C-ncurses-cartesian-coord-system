@@ -11,7 +11,7 @@ typedef struct
 } Circle_Outline;
 
 // create routine for memory
-Circle_Outline* circle_outlinecreate(int x, int y, int radius, int colour, const char* str);
+Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, const char* str);
 
 //draw to ncurses screen
 int circle_outline_refresh(const Circle_Outline* circle);

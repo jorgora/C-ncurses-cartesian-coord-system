@@ -4,9 +4,7 @@
 
 #include "../headers/point.h"
 #include "../headers/rect.h"
-
-#define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 // create routine for memory
 Rect *rect_create(int x, int y, int width, int height, int colour, const char *str)
@@ -45,11 +43,25 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
     return rect;
 }
 
+// destroy routine for memory 
+static void rect_destroy(Rect* rect)
+{
+    // do nothing if already NULL
+    if(rect == NULL) return;
+
+    // destroy memory
+    free(rect->str);
+    free(rect);
+}
+
 // set colour to be printed
 int rect_set_colour(Rect* rect, int colour)
 {
     // handle NULL pointer error
     if (rect == NULL) return FAIL;
+
+   // handle invalid colour error
+    if (colour < 1) return FAIL;
 
     //assign data
     rect->colour = colour;
@@ -86,6 +98,9 @@ int rect_set_str(Rect *rect, const char *str)
 // draw to ncurses screen
 int rect_refresh(const Rect *rect)
 {
+    // handle NULL pointer error
+    if (rect == NULL) return FAIL;
+  
     int x_direction = 1;
     int y_direction = 1;
 
@@ -100,9 +115,6 @@ int rect_refresh(const Rect *rect)
         y_direction = -1;
     }
 
-    // handle NULL pointer error
-    if (rect == NULL) return FAIL;
-
     // for rect width
     for (int i = 0; i < abs(rect->width); i++)
     {
@@ -113,17 +125,6 @@ int rect_refresh(const Rect *rect)
             int y = rect->y + (j * y_direction);
 
             point(x, y, rect->colour, rect->str);
-        }
-    }
-
-    // for rect width
-    for(int i = rect->x; i < (rect->x + rect->width); i++)
-    {
-        // for rect height
-        for(int j = rect->y; j < (rect->y + rect->height); j++)
-        {
-            // draw points
-            point(i, j, rect->colour, rect->str);
         }
     }
 
@@ -147,12 +148,13 @@ int rect(int x, int y, int width, int height, int colour, const char *str)
     if (rect == NULL) return FAIL;
 
     // draw to screen
-    rect_refresh(rect);
+    int result = rect_refresh(rect);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(rect->str);
-    free(rect);
-    rect = NULL;
+    rect_destroy(rect);
 
     // exit
     return SUCCESS;

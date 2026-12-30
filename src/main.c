@@ -53,8 +53,15 @@ int main(void)
     initscr();
 
     // init colour or handle no colour error
-    if(init_colour() == FAIL) return EXIT_FAILURE;
+    if(init_colour() == FAIL)
+      {
+        // end ncurses
+        endwin();
 
+        // exit
+        return EXIT_FAILURE;
+    }
+  
     // background grid
     rect(-59, -32, 120, 70, 6, ".");
 
@@ -81,6 +88,6 @@ int main(void)
     // end ncurses
     endwin();
 
-    // exit program
+    // exit
     return EXIT_SUCCESS;
 }

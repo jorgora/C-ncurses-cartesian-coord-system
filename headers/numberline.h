@@ -13,9 +13,9 @@ typedef struct
 Numberline* numberline_create(int x, int y, int length, int colour);
 
 //draw to ncurses screen
-void numberline_refresh(Numberline* numberline);
+int numberline_refresh(const Numberline* numberline);
 
 // create, refresh then destroy, drawn on screen
-void numberline(int x, int y, int length, int colour);
+int numberline(int x, int y, int length, int colour);
 
 #endif // NUMBERLINE_H_

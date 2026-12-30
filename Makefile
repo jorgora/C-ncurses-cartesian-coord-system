@@ -5,6 +5,13 @@ CC = clang
 
 # compiler flags
 CFLAGS = -Wall -Wextra -pedantic -Wno-gnu-statement-expression
+CFLAGS += -Wshadow
+CFLAGS += -Wconversion
+CFLAGS += -Wsign-conversion
+CFLAGS += -Wstrict-prototypes
+CFLAGS += -Wmissing-prototypes
+CFLAGS += -Wformat=2
+CFLAGS += -Wundef
 
 # linker flags
 LDFLAGS = -lncurses -lm -lcmocka

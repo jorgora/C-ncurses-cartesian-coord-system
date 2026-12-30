@@ -4,10 +4,8 @@
 
 #include "../headers/point.h"
 #include "../headers/cross.h"
+#include "../headers/exit_codes.h"
 
-// exit codes
-#define FAIL -1
-#define SUCCESS 0
 
 // create routine for memory
 Cross* cross_create(int x, int y, int colour)
@@ -25,10 +23,19 @@ Cross* cross_create(int x, int y, int colour)
     cross->x = x;
     cross->y = y;
     cross->colour = colour;
-    cross->str = "--";
 
     // exit
     return cross;
+}
+
+// destroy routine for memory 
+static void cross_destroy(Cross* cross)
+{
+    // do nothing if already NULL
+    if(cross == NULL) return;
+
+    // destroy memory
+    free(cross);
 }
 
 // move to coordinate (x, y)
@@ -76,7 +83,7 @@ int cross_set_colour(Cross* cross, int colour)
 }
 
 // draw to ncurses screen
-int cross_refresh(Cross* cross)
+int cross_refresh(const Cross* cross)
 {
     if (cross == NULL) return FAIL;
 
@@ -137,7 +144,12 @@ int cross(int x, int y, int colour)
 
     int result = cross_refresh(cross);
 
-    free(cross);
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
-    return result;
+    // free memory
+    cross_destroy(cross);
+
+    // exit
+    return SUCCESS;
 }

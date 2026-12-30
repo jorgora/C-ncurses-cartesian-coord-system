@@ -21,7 +21,7 @@ int rect_outline_set_colour(Rect_Outline* rect, int colour);
 int rect_outline_set_str(Rect_Outline* rect, const char* str);
 
 // draw to ncurses screen
-int rect_outline_refresh(Rect_Outline* rect);
+int rect_outline_refresh(const Rect_Outline* rect);
 
 // create, refresh then destroy (drawn to screen)
 int rect_outline(int x, int y, int width, int height, int colour, const char* str);

@@ -7,7 +7,6 @@ typedef struct
     int x;
     int y;
     int colour;
-    const char* str;
 } Cross;
 
 // create routine for memory
@@ -20,7 +19,7 @@ int cross_move(Cross* cross, int x, int y);
 int cross_set(Cross* cross, int x, int y);
 
 // draw to ncurses screen
-int cross_refresh(Cross* cross);
+int cross_refresh(const Cross* cross);
 
 // set colour to be printed
 int cross_set_colour(Cross* cross, int colour);

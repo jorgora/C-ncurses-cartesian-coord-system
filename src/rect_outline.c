@@ -3,11 +3,8 @@
 #include <string.h>
 
 #include "../headers/point.h"
-#include "../headers/rect.h"
 #include "../headers/rect_outline.h"
-
-#define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 // create routine for memory
 Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colour, const char *str)
@@ -46,11 +43,26 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
     return rect_outline;
 }
 
+// destroy routine for memory 
+static void rect_outline_destroy(Rect_Outline* rect_outline)
+{
+    // do nothing if already NULL
+    if(rect_outline == NULL) return;
+
+    // destroy memory
+    free(rect_outline->str);
+    free(rect_outline);
+}
+
+
 // set colour to be printed
 int rect_outline_set_colour(Rect_Outline* rect_outline, int colour)
 {
     // handle NULL pointer error
     if (rect_outline == NULL) return FAIL;
+
+    // handle invalid colour error
+    if (colour < 1) return FAIL;
 
     //assign data
     rect_outline->colour = colour;
@@ -85,7 +97,7 @@ int rect_outline_set_str(Rect_Outline *rect_outline, const char *str)
 }
 
 // draw to ncurses screen
-int rect_outline_refresh(Rect_Outline *rect_outline)
+int rect_outline_refresh(const Rect_Outline *rect_outline)
 {
     // handle NULL pointer error
     if (rect_outline == NULL) return FAIL;
@@ -96,10 +108,10 @@ int rect_outline_refresh(Rect_Outline *rect_outline)
         // for rect_outline height
         for(int j = rect_outline->y; j < (rect_outline->y + rect_outline->height); j++)
         {
-            // if it is at the edge of the square (hideous)
-            if(i == rect_outline->x || i == rect_outline->x + rect_outline->width || j == rect_outline->y || j == rect_outline->y + rect_outline->height)
+            // if on edge of rect
+            if (i == 0 || i == rect_outline->width - 1 || j == 0 || j == rect_outline->height - 1)
             {
-            // draw points
+                // draw points
                 point(i, j, rect_outline->colour, rect_outline->str);
             }
         }
@@ -125,12 +137,13 @@ int rect_outline(int x, int y, int width, int height, int colour, const char *st
     if (rect_outline == NULL) return FAIL;
 
     // draw to screen
-    rect_outline_refresh(rect_outline);
+    int result = rect_outline_refresh(rect_outline);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(rect_outline->str);
-    free(rect_outline);
-    rect_outline = NULL;
+    rect_outline_destroy(rect_outline);
 
     // exit
     return SUCCESS;

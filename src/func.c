@@ -5,10 +5,7 @@
 
 #include "../headers/func.h"
 #include "../headers/point.h"
-
-// exit codes
-#define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 // create routine in memory
 Func* func_create(Function function, int colour, const char* str)
@@ -47,6 +44,18 @@ Func* func_create(Function function, int colour, const char* str)
     // exit
     return func;
 }
+
+// destroy routine for memory 
+void func_destroy(Func* func)
+{
+    // do nothing if already NULL
+    if(func == NULL) return;
+
+    // destroy memory
+    free(func->str);
+    free(func);
+}
+
 
 // set function pointer of func to be printed
 int func_set_func(Func* func, Function function)
@@ -147,12 +156,13 @@ int func(Function function, int colour, const char *str)
     if (func == NULL) return FAIL;
 
     // draw to screen
-    func_refresh(func);
+    int result = func_refresh(func);
+
+    // handle refresh fail
+    if (result == FAIL) return FAIL;
 
     // free memory
-    free(func->str);
-    free(func);
-    func = NULL;
+    func_destroy(func);
 
     // exit
     return SUCCESS;
