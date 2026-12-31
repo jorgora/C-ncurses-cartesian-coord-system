@@ -49,11 +49,8 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
 }
 
 // destroy routine for memory 
-int circle_destroy(Circle* circle)
+Exit_Code circle_destroy(Circle* circle)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if(circle == NULL) return FAIL_NULL_POINTER;
 
@@ -67,9 +64,6 @@ int circle_destroy(Circle* circle)
 
 static int circle_has_coordinate(const Circle* circle, int x, int y)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (circle == NULL) return false;
 
@@ -80,7 +74,7 @@ static int circle_has_coordinate(const Circle* circle, int x, int y)
 }
 
 //draw to ncurses screen (NOT WORKING)
-int circle_refresh(const Circle* circle)
+Exit_Code circle_refresh(const Circle* circle)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -98,10 +92,10 @@ int circle_refresh(const Circle* circle)
             if(circle_has_coordinate(circle, i, j))
             {
                 // draw points
-                int result = point(i, j, circle->colour, circle->str);
+                int exit_code = point(i, j, circle->colour, circle->str);
 
                 // handle draw error
-                if(result != SUCCESS) return result; 
+                if(exit_code != SUCCESS) return exit_code; 
             }
         }
     }
@@ -111,7 +105,7 @@ int circle_refresh(const Circle* circle)
 }
 
 //create, refresh then destroy (draw to screen)
-int circle(int x, int y, int radius, int colour, const char *str)
+Exit_Code circle(int x, int y, int radius, int colour, const char *str)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -129,11 +123,11 @@ int circle(int x, int y, int radius, int colour, const char *str)
     if (circle == NULL) return FAIL_CREATE;
 
     // draw to screen
-    int result = circle_refresh(circle);
+    int exit_code = circle_refresh(circle);
 
     // free memory
     circle_destroy(circle);
 
     // exit
-    return result;
+    return exit_code;
 }

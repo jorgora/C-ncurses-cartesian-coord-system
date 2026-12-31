@@ -29,11 +29,8 @@ Cross* cross_create(int x, int y, int colour)
 }
 
 // destroy routine for memory 
-int cross_destroy(Cross* cross)
+Exit_Code cross_destroy(Cross* cross)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if(cross == NULL) return FAIL_NULL_POINTER;
 
@@ -45,11 +42,8 @@ int cross_destroy(Cross* cross)
 }
 
 // move to coordinate (x, y)
-int cross_set(Cross* cross, int x, int y)
+Exit_Code cross_set(Cross* cross, int x, int y)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (cross == NULL) return FAIL_NULL_POINTER;
 
@@ -62,11 +56,8 @@ int cross_set(Cross* cross, int x, int y)
 }
 
 // move current coordinate by amount
-int cross_move(Cross *cross, int x, int y)
+Exit_Code cross_move(Cross *cross, int x, int y)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (cross == NULL) return FAIL_NULL_POINTER;
 
@@ -79,11 +70,8 @@ int cross_move(Cross *cross, int x, int y)
 }
 
 // set colour to be printed
-int cross_set_colour(Cross* cross, int colour)
+Exit_Code cross_set_colour(Cross* cross, int colour)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (cross == NULL) return FAIL_NULL_POINTER;
 
@@ -98,7 +86,7 @@ int cross_set_colour(Cross* cross, int colour)
 }
 
 // draw to ncurses screen
-int cross_refresh(const Cross* cross)
+Exit_Code cross_refresh(const Cross* cross)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -148,10 +136,10 @@ int cross_refresh(const Cross* cross)
             if (cross->y > min_y)
             {
                 // draw points
-                int result = point_int(x, cross->y - 1, cross->colour, units);
+                Exit_Code exit_code = point_int(x, cross->y - 1, cross->colour, units);
 
                 // handle draw error
-                if(result != SUCCESS) return result;
+                if(exit_code != SUCCESS) return exit_code;
             }
         }
     }
@@ -160,7 +148,7 @@ int cross_refresh(const Cross* cross)
 }
 
 // create, refresh then destroy
-int cross(int x, int y, int colour)
+Exit_Code cross(int x, int y, int colour)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -175,11 +163,11 @@ int cross(int x, int y, int colour)
     if (cross == NULL) return FAIL_CREATE;
 
     // draw to screen 
-    int result = cross_refresh(cross);
+    Exit_Code exit_code = cross_refresh(cross);
 
     // free memory
     cross_destroy(cross);
 
     // exit
-    return result;
+    return exit_code;
 }

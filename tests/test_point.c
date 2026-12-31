@@ -22,13 +22,13 @@ static void test_point_invalid_colour_fail(void** state)
     initscr();
 
     // run function
-    int return_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
+    Exit_Code exit_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
 
     // end ncurses
     endwin();
  
     // make assertions
-    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
+    assert_int_equal(exit_code, FAIL_INVALID_COLOUR);
 }
 
 static void test_point_null_str_fail(void** state)

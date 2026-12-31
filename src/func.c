@@ -45,11 +45,8 @@ Func* func_create(Function function, int colour, const char* str)
 }
 
 // destroy routine for memory 
-int func_destroy(Func* func)
+Exit_Code func_destroy(Func* func)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if(func == NULL) return FAIL_NULL_POINTER;
 
@@ -63,11 +60,8 @@ int func_destroy(Func* func)
 
 
 // set function pointer of func to be printed
-int func_set_function(Func* func, Function function)
+Exit_Code func_set_function(Func* func, Function function)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (func == NULL) return FAIL_NULL_POINTER;
 
@@ -82,11 +76,8 @@ int func_set_function(Func* func, Function function)
 }
 
 // set colour to be printed to screen
-int func_set_colour(Func* func, int colour)
+Exit_Code func_set_colour(Func* func, int colour)
 {
-     // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (func == NULL) return FAIL_NULL_POINTER;
 
@@ -102,11 +93,8 @@ int func_set_colour(Func* func, int colour)
 
 
 // set string to be printed to screen
-int func_set_str(Func* func, const char* str)
+Exit_Code func_set_str(Func* func, const char* str)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if (func == NULL) return FAIL_NULL_POINTER;
 
@@ -130,7 +118,7 @@ int func_set_str(Func* func, const char* str)
 }
 
 // draw on ncurse screen
-int func_refresh(const Func* func)
+Exit_Code func_refresh(const Func* func)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -153,10 +141,10 @@ int func_refresh(const Func* func)
     for(int i = NEGATIVE_X_MINIMUM; i <= max_x; i++)
     {
         // draw points
-        int result = point(i, (int)floor(func->function(i)), func->colour, func->str);
+        Exit_Code exit_code = point(i, (int)floor(func->function(i)), func->colour, func->str);
 
         // handle draw error
-        if(result != SUCCESS) return result;
+        if(exit_code != SUCCESS) return exit_code;
     }
 
     // exit
@@ -164,7 +152,7 @@ int func_refresh(const Func* func)
 }
 
 // create, refresh then destroy (drawn on the screen)
-int func(Function function, int colour, const char *str)
+Exit_Code func(Function function, int colour, const char *str)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -185,11 +173,11 @@ int func(Function function, int colour, const char *str)
     if (func == NULL) return FAIL_CREATE;
 
     // draw to screen
-    int result = func_refresh(func);
+    Exit_Code exit_code = func_refresh(func);
 
     // free memory
     func_destroy(func);
 
     // exit
-    return result;
+    return exit_code;
 }

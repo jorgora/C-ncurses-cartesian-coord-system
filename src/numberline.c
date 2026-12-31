@@ -28,11 +28,8 @@ Numberline* numberline_create(int x, int y, int length, int colour)
 }
 
 // destroy routine for memory 
-int numberline_destroy(Numberline* numberline)
+Exit_Code numberline_destroy(Numberline* numberline)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if(numberline == NULL) return FAIL_NULL_POINTER;
 
@@ -44,7 +41,7 @@ int numberline_destroy(Numberline* numberline)
 }
 
 //draw to ncurses screen
-int numberline_refresh(const Numberline* numberline)
+Exit_Code numberline_refresh(const Numberline* numberline)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -55,10 +52,10 @@ int numberline_refresh(const Numberline* numberline)
     for(int i = numberline->x; i < (numberline->x + numberline->length + 1); i++)
     {
         // draw points
-        int result = point(numberline->x + i, numberline->y, numberline->colour, "0-");
+        Exit_Code exit_code = point(numberline->x + i, numberline->y, numberline->colour, "0-");
 
         // handle draw error
-        if(result != SUCCESS) return result;
+        if(exit_code != SUCCESS) return exit_code;
 
     }
  
@@ -67,7 +64,7 @@ int numberline_refresh(const Numberline* numberline)
 }
 
 // create, refresh then destroy, drawn on screen
-int numberline(int x, int y, int length, int colour)
+Exit_Code numberline(int x, int y, int length, int colour)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -82,13 +79,13 @@ int numberline(int x, int y, int length, int colour)
     if (numberline == NULL) return FAIL_CREATE;
  
     // draw to screen
-    int result = numberline_refresh(numberline);
+    Exit_Code exit_code = numberline_refresh(numberline);
 
     // free memory
     numberline_destroy(numberline);
   
     // exit
-    return result;
+    return exit_code;
 }
 
 

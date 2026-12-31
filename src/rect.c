@@ -46,9 +46,6 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
 // destroy routine for memory 
 Exit_Code rect_destroy(Rect* rect)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-
     // handle NULL pointer error
     if(rect == NULL) return FAIL_NULL_POINTER;
 
@@ -63,9 +60,6 @@ Exit_Code rect_destroy(Rect* rect)
 // set colour to be printed
 Exit_Code rect_set_colour(Rect* rect, int colour)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-  
     // handle NULL pointer error
     if (rect == NULL) return FAIL_NULL_POINTER;
 
@@ -82,9 +76,6 @@ Exit_Code rect_set_colour(Rect* rect, int colour)
 // set string to be printed
 Exit_Code rect_set_str(Rect *rect, const char *str)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-  
     // handle NULL pointer error
     if (rect == NULL) return FAIL_NULL_POINTER;
 
@@ -140,10 +131,10 @@ Exit_Code rect_refresh(const Rect *rect)
             int y = rect->y + (j * y_direction);
 
             // draw points
-            int result = point(x, y, rect->colour, rect->str);
+            Exit_Code exit_code = point(x, y, rect->colour, rect->str);
 
             // handle draw error
-            if(result != SUCCESS) return result;
+            if(exit_code != SUCCESS) return exit_code;
         }
     }
 
@@ -170,11 +161,11 @@ Exit_Code rect(int x, int y, int width, int height, int colour, const char *str)
     if (rect == NULL) return FAIL_CREATE;
 
     // draw to screen
-    int result = rect_refresh(rect);
+    Exit_Code exit_code = rect_refresh(rect);
 
     // free memory
     rect_destroy(rect);
 
     // exit
-    return result;
+    return exit_code;
 }

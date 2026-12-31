@@ -45,11 +45,8 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
 }
 
 // destroy routine for memory 
-int circle_outline_destroy(Circle_Outline* circle_outline)
+Exit_Code circle_outline_destroy(Circle_Outline* circle_outline)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-  
     // handle NULL pointer error
     if(circle_outline == NULL) return FAIL_NULL_POINTER;
 
@@ -64,9 +61,6 @@ int circle_outline_destroy(Circle_Outline* circle_outline)
 
 static int circle_outline_has_coordinate(const Circle_Outline* circle_outline, int x, int y)
 {
-    // handle uninitialised ncurses error
-    if (stdscr == NULL) return FAIL_NO_NCURSES;
-  
      // handle NULL pointer error
     if (circle_outline == NULL) return FAIL_NULL_POINTER;
 
@@ -77,7 +71,7 @@ static int circle_outline_has_coordinate(const Circle_Outline* circle_outline, i
 }
 
 //draw to ncurses screen (NOT WORKING)
-int circle_outline_refresh(const Circle_Outline* circle_outline)
+Exit_Code circle_outline_refresh(const Circle_Outline* circle_outline)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -97,10 +91,10 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
                 if(i >= circle_outline->x + circle_outline->radius || j >= circle_outline->y + circle_outline->radius)
                 {
                     // draw points
-                    int result = point(i, j, circle_outline->colour, circle_outline->str);
+                    Exit_Code exit_code = point(i, j, circle_outline->colour, circle_outline->str);
 
                     // handle draw error
-                    if(result != SUCCESS) return result;
+                    if(exit_code != SUCCESS) return exit_code;
                 }
             }
         }
@@ -111,7 +105,7 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
 }
 
 //create, refresh then destroy (draw to screen)
-int circle_outline(int x, int y, int radius, int colour, const char *str)
+Exit_Code circle_outline(int x, int y, int radius, int colour, const char *str)
 {
      // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -129,13 +123,13 @@ int circle_outline(int x, int y, int radius, int colour, const char *str)
     if (circle_outline == NULL) return FAIL_CREATE;
 
     // draw to screen
-    int result = circle_outline_refresh(circle_outline);
+    Exit_Code exit_code = circle_outline_refresh(circle_outline);
 
     // free memory
     circle_outline_destroy(circle_outline);
 
     // exit
-    return result;
+    return exit_code;
 }
 
 

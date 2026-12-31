@@ -6,7 +6,7 @@
 #include "../headers/exit_codes.h"
 
 // draw on screen
-int point(int x, int y, int colour, const char *str)
+Exit_Code point(int x, int y, int colour, const char *str)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
@@ -54,7 +54,7 @@ int point(int x, int y, int colour, const char *str)
 }
 
 // draw on screen (input is an int value)
-int point_int(int x, int y, int colour, int value)
+Exit_Code point_int(int x, int y, int colour, int value)
 {
     // handle uninitialised ncurses error
     if (stdscr == NULL) return FAIL_NO_NCURSES;
