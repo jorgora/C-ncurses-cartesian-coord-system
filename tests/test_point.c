@@ -2,11 +2,10 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include <cmocka.h>
+#include <ncurses.h>
 
 #include "../headers/point.h"
-
-#define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 #define VALID_COLOUR 1
 #define INVALID_COLOUR -1
@@ -19,11 +18,18 @@ static void test_point_invalid_colour_fail(void** state)
     // remove compiler warning (unused state)
     (void)state;
 
+    // start ncurses
+    initscr();
+
     // run function
     int return_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
-    assert_int_equal(return_code, FAIL);
+    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
+
+    // end ncurses
+    endwin();
+ 
 }
 
 static void test_point_null_str_fail(void** state)
@@ -31,15 +37,24 @@ static void test_point_null_str_fail(void** state)
     // remove compiler warning (unused state)
     (void)state;
 
+    // start ncurses
+    initscr();
+
     // run function
     int return_code = point(10, 11, VALID_COLOUR, NULL);
 
     // make assertions
-    assert_int_equal(return_code, FAIL);
+    assert_int_equal(return_code, FAIL_NULL_STR);
+
+    // end ncurses
+    endwin();
 }
 
 static void test_point_int_invalid_colour_fail(void** state)
 {
+    // start ncurses
+    initscr();
+  
     // remove compiler warning (unused state)
     (void)state;
 
@@ -47,7 +62,10 @@ static void test_point_int_invalid_colour_fail(void** state)
     int return_code = point_int(10, 11, INVALID_COLOUR, 1);
 
     // make assertions
-    assert_int_equal(return_code, FAIL);
+    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
+
+    // end ncurses
+    endwin();
 }
 
 int main(void)

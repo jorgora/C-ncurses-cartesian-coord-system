@@ -48,7 +48,7 @@ Func* func_create(Function function, int colour, const char* str)
 int func_destroy(Func* func)
 {
     // handle NULL pointer error
-    if(func == NULL) return FAIL;
+    if(func == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(func->str);
@@ -62,14 +62,11 @@ int func_destroy(Func* func)
 // set function pointer of func to be printed
 int func_set_function(Func* func, Function function)
 {
-    // handle NULL function error
-    if (function == NULL) return FAIL;
-
     // handle NULL pointer error
-    if (func == NULL) return FAIL;
+    if (func == NULL) return FAIL_NULL_PASSED;
 
     // handle NULL function error
-    if (function == NULL) return FAIL;
+    if (function == NULL) return FAIL_NULL_PASSED;
 
     // assign data
     func->function = function;
@@ -82,10 +79,10 @@ int func_set_function(Func* func, Function function)
 int func_set_colour(Func* func, int colour)
 {
     // handle NULL pointer error
-    if (func == NULL) return FAIL;
+    if (func == NULL) return FAIL_NULL_PASSED;
 
     // handle invalid colour error
-     if (colour < 1) return FAIL;
+     if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // assign data
     func->colour = colour;
@@ -99,16 +96,16 @@ int func_set_colour(Func* func, int colour)
 int func_set_str(Func* func, const char* str)
 {
     // handle NULL pointer error
-    if (func == NULL) return FAIL;
+    if (func == NULL) return FAIL_NULL_PASSED;
 
     // handle NULL str error
-    if(str == NULL) return FAIL;
+    if(str == NULL) return FAIL_NULL_STR;
 
     // create new string
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return FAIL;
+    if (new_str == NULL) return FAIL_STRDUP;
 
     // destroy previous string memory
     free(func->str);
@@ -124,10 +121,10 @@ int func_set_str(Func* func, const char* str)
 int func_refresh(const Func* func)
 {
     // handle NULL pointer error
-    if (func == NULL) return FAIL;
+    if (func == NULL) return FAIL_NULL_PASSED;
 
     // handle NULL function error
-    if (func->function == NULL) return FAIL;
+    if (func->function == NULL) return FAIL_NULL_PASSED;
 
     // get maximums from screen size
     int max_y = 0;
@@ -144,7 +141,7 @@ int func_refresh(const Func* func)
         int result = point(i, (int)floor(func->function(i)), func->colour, func->str);
 
         // handle invalid point
-        if(result == FAIL) return FAIL;
+        if(result == FAIL_DRAW) return FAIL_DRAW;
     }
 
     // exit
@@ -155,19 +152,19 @@ int func_refresh(const Func* func)
 int func(Function function, int colour, const char *str)
 {
     // handle NULL function error
-    if (function == NULL) return FAIL;
+    if (function == NULL) return FAIL_NULL_PASSED;
   
     // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // handle NULL str error
-    if (str == NULL) return FAIL;
+    if (str == NULL) return FAIL_NULL_STR;
     
     // create pointer
     Func *func = func_create(function, colour, str);
 
     // handle malloc error
-    if (func == NULL) return FAIL;
+    if (func == NULL) return FAIL_NULL_CREATE;
 
     // draw to screen
     int result = func_refresh(func);
@@ -176,7 +173,7 @@ int func(Function function, int colour, const char *str)
     func_destroy(func);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

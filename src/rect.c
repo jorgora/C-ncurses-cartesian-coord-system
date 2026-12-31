@@ -47,7 +47,7 @@ Rect *rect_create(int x, int y, int width, int height, int colour, const char *s
 int rect_destroy(Rect* rect)
 {
     // handle NULL pointer error
-    if(rect == NULL) return FAIL;
+    if(rect == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(rect->str);
@@ -61,10 +61,10 @@ int rect_destroy(Rect* rect)
 int rect_set_colour(Rect* rect, int colour)
 {
     // handle NULL pointer error
-    if (rect == NULL) return FAIL;
+    if (rect == NULL) return FAIL_NULL_PASSED;
 
    // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     //assign data
     rect->colour = colour;
@@ -77,16 +77,16 @@ int rect_set_colour(Rect* rect, int colour)
 int rect_set_str(Rect *rect, const char *str)
 {
     // handle NULL pointer error
-    if (rect == NULL) return FAIL;
+    if (rect == NULL) return FAIL_NULL_PASSED;
 
     // handle NULL str error
-    if(str == NULL) return FAIL;
+    if(str == NULL) return FAIL_NULL_STR;
   
     // create new string
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return FAIL;
+    if (new_str == NULL) return FAIL_STRDUP;
 
     // destroy previous string memory
     free(rect->str);
@@ -102,7 +102,7 @@ int rect_set_str(Rect *rect, const char *str)
 int rect_refresh(const Rect *rect)
 {
     // handle NULL pointer error
-    if (rect == NULL) return FAIL;
+    if (rect == NULL) return FAIL_NULL_PASSED;
   
     int x_direction = 1;
     int y_direction = 1;
@@ -129,7 +129,7 @@ int rect_refresh(const Rect *rect)
 
             int result = point(x, y, rect->colour, rect->str);
 
-            if(result == FAIL) return FAIL;
+            if(result == FAIL_DRAW) return FAIL_DRAW;
         }
     }
 
@@ -141,16 +141,16 @@ int rect_refresh(const Rect *rect)
 int rect(int x, int y, int width, int height, int colour, const char *str)
 {
    // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // handle NULL str error
-    if (str == NULL) return FAIL;
+    if (str == NULL) return FAIL_NULL_STR;
 
     // create pointer
     Rect *rect = rect_create(x, y, width, height, colour, str);
 
     // handle malloc error
-    if (rect == NULL) return FAIL;
+    if (rect == NULL) return FAIL_NULL_CREATE;
 
     // draw to screen
     int result = rect_refresh(rect);
@@ -159,7 +159,7 @@ int rect(int x, int y, int width, int height, int colour, const char *str)
     rect_destroy(rect);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

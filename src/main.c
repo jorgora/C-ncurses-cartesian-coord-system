@@ -12,8 +12,7 @@
 #include "../headers/func.h"
 #include "../headers/numberline.h"
 
-#define SUCCESS 0
-#define FAIL -1
+#include "../headers/exit_codes.h"
 
 // math functions
 static double sin_function(double x)
@@ -34,7 +33,7 @@ static int init_colour(void)
     {
         printw("Terminal does not support colours");
         getch();
-        return FAIL;
+        return FAIL_NO_COLOUR;
     }
 
     // start ncurses colors
@@ -53,7 +52,7 @@ int main(void)
     initscr();
 
     // init colour or handle no colour error
-    if(init_colour() == FAIL)
+    if(init_colour() == FAIL_NO_COLOUR)
       {
         // end ncurses
         endwin();

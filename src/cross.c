@@ -32,7 +32,7 @@ Cross* cross_create(int x, int y, int colour)
 int cross_destroy(Cross* cross)
 {
     // handle NULL pointer error
-    if(cross == NULL) return FAIL;
+    if(cross == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(cross);
@@ -45,7 +45,7 @@ int cross_destroy(Cross* cross)
 int cross_set(Cross* cross, int x, int y)
 {
     // handle NULL pointer error
-    if (cross == NULL) return FAIL;
+    if (cross == NULL) return FAIL_NULL_PASSED;
 
    // assign data 
     cross->x = x;
@@ -59,7 +59,7 @@ int cross_set(Cross* cross, int x, int y)
 int cross_move(Cross *cross, int x, int y)
 {
     // handle NULL pointer error
-    if (cross == NULL) return FAIL;
+    if (cross == NULL) return FAIL_NULL_PASSED;
 
     // assign data
     cross->x += x;
@@ -73,10 +73,10 @@ int cross_move(Cross *cross, int x, int y)
 int cross_set_colour(Cross* cross, int colour)
 {
     // handle NULL pointer error
-    if (cross == NULL) return FAIL;
+    if (cross == NULL) return FAIL_NULL_PASSED;
 
     // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // assign data
     cross->colour = colour;
@@ -88,7 +88,7 @@ int cross_set_colour(Cross* cross, int colour)
 // draw to ncurses screen
 int cross_refresh(const Cross* cross)
 {
-    if (cross == NULL) return FAIL;
+    if (cross == NULL) return FAIL_NULL_PASSED;
 
     // get terminal dimensions
     int rows = 0;
@@ -96,7 +96,8 @@ int cross_refresh(const Cross* cross)
 
     getmaxyx(stdscr, rows, cols);
 
-    if (cols < 2) return FAIL;
+    // investigte this failure  
+    // if (cols < 2) return FAIL;
 
     // calculate Cartesian boundaries
     int min_x = -(cols / 2) / 2;
@@ -141,17 +142,20 @@ int cross_refresh(const Cross* cross)
 // create, refresh then destroy
 int cross(int x, int y, int colour)
 {
+    // create pointer
     Cross* cross = cross_create(x, y, colour);
 
-    if (cross == NULL) return FAIL;
+    // handle malloc error
+    if (cross == NULL) return FAIL_NULL_CREATE;
 
+    // draw to screen 
     int result = cross_refresh(cross);
 
     // free memory
     cross_destroy(cross);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

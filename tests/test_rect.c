@@ -4,9 +4,7 @@
 #include <cmocka.h>
 
 #include "../headers/rect.h"
-
-#define FAIL -1
-#define SUCCESS 0
+#include "../headers/exit_codes.h"
 
 #define VALID_COLOUR 1
 #define INVALID_COLOUR -1

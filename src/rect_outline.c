@@ -47,7 +47,7 @@ Rect_Outline *rect_outline_create(int x, int y, int width, int height, int colou
 int rect_outline_destroy(Rect_Outline* rect_outline)
 {
     // handle NULL pointer error
-    if(rect_outline == NULL) return FAIL;
+    if(rect_outline == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(rect_outline->str);
@@ -62,10 +62,10 @@ int rect_outline_destroy(Rect_Outline* rect_outline)
 int rect_outline_set_colour(Rect_Outline* rect_outline, int colour)
 {
     // handle NULL pointer error
-    if (rect_outline == NULL) return FAIL;
+    if (rect_outline == NULL) return FAIL_NULL_PASSED;
 
     // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     //assign data
     rect_outline->colour = colour;
@@ -78,16 +78,16 @@ int rect_outline_set_colour(Rect_Outline* rect_outline, int colour)
 int rect_outline_set_str(Rect_Outline *rect_outline, const char *str)
 {
     // handle NULL pointer error
-    if (rect_outline == NULL) return FAIL;
+    if (rect_outline == NULL) return FAIL_NULL_PASSED;
 
     // handle NULL str error
-    if(str == NULL) return FAIL;
+    if(str == NULL) return FAIL_NULL_STR;
 
     // create new string
     char* new_str = strdup(str);
 
     // handle string allocation error
-    if (new_str == NULL) return FAIL;
+    if (new_str == NULL) return FAIL_STRDUP;
 
     // destroy previous string memory
     free(rect_outline->str);
@@ -103,7 +103,7 @@ int rect_outline_set_str(Rect_Outline *rect_outline, const char *str)
 int rect_outline_refresh(const Rect_Outline *rect_outline)
 {
     // handle NULL pointer error
-    if (rect_outline == NULL) return FAIL;
+    if (rect_outline == NULL) return FAIL_NULL_PASSED;
 
     // for rect_outline width
     for(int i = rect_outline->x; i < (rect_outline->x + rect_outline->width); i++)
@@ -118,7 +118,7 @@ int rect_outline_refresh(const Rect_Outline *rect_outline)
                 int result = point(i, j, rect_outline->colour, rect_outline->str);
 
                 // handle invalid point
-                if(result == FAIL) return FAIL; 
+                if(result == FAIL_DRAW) return FAIL_DRAW; 
             }
         }
     }
@@ -131,16 +131,16 @@ int rect_outline_refresh(const Rect_Outline *rect_outline)
 int rect_outline(int x, int y, int width, int height, int colour, const char *str)
 {
    // handle invalid colour error
-    if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // handle NULL str error
-    if (str == NULL) return FAIL;
+    if (str == NULL) return FAIL_NULL_STR;
 
     // create pointer
     Rect_Outline* rect_outline = rect_outline_create(x, y, width, height, colour, str);
 
     // handle malloc error
-    if (rect_outline == NULL) return FAIL;
+    if (rect_outline == NULL) return FAIL_NULL_CREATE;
 
     // draw to screen
     int result = rect_outline_refresh(rect_outline);
@@ -149,7 +149,7 @@ int rect_outline(int x, int y, int width, int height, int colour, const char *st
     rect_outline_destroy(rect_outline);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

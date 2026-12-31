@@ -48,7 +48,7 @@ Circle_Outline* circle_outline_create(int x, int y, int radius, int colour, cons
 int circle_outline_destroy(Circle_Outline* circle_outline)
 {
     // handle NULL pointer error
-    if(circle_outline == NULL) return FAIL;
+    if(circle_outline == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(circle_outline->str);
@@ -62,7 +62,7 @@ int circle_outline_destroy(Circle_Outline* circle_outline)
 static int circle_outline_has_coordinate(const Circle_Outline* circle_outline, int x, int y)
 {
      // handle NULL pointer error
-    if (circle_outline == NULL) return FAIL;
+    if (circle_outline == NULL) return FAIL_NULL_PASSED;
 
     int horizontal_distance_from_centre = x - circle_outline->x;
     int vertical_distance_from_centre = y - circle_outline->y;
@@ -74,7 +74,7 @@ static int circle_outline_has_coordinate(const Circle_Outline* circle_outline, i
 int circle_outline_refresh(const Circle_Outline* circle_outline)
 {
     // handle NULL pointer error
-    if (circle_outline == NULL) return FAIL;
+    if (circle_outline == NULL) return FAIL_NULL_PASSED;
 
     // for circle radius x
     for(int i = circle_outline->x - circle_outline->radius; i <= circle_outline->x + circle_outline->radius; i++)
@@ -90,7 +90,7 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
                     // draw points
                     int result = point(i, j, circle_outline->colour, circle_outline->str);
 
-                  if(result == FAIL) return FAIL;
+                  if(result == FAIL_DRAW) return FAIL_DRAW;
                 }
             }
         }
@@ -104,16 +104,16 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
 int circle_outline(int x, int y, int radius, int colour, const char *str)
 {
     // handle invalid colour error
-     if (colour < 1) return FAIL;
+     if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // handle NULL str error
-    if (str == NULL) return FAIL;
+    if (str == NULL) return FAIL_NULL_STR;
     
     // create pointer
     Circle_Outline *circle_outline = circle_outline_create(x, y, radius, colour, str);
 
     // handle malloc error
-    if (circle_outline == NULL) return FAIL;
+    if (circle_outline == NULL) return FAIL_NULL_CREATE;
 
     // draw to screen
     int result = circle_outline_refresh(circle_outline);
@@ -122,7 +122,7 @@ int circle_outline(int x, int y, int radius, int colour, const char *str)
     circle_outline_destroy(circle_outline);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

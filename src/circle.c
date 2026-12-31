@@ -52,7 +52,7 @@ Circle* circle_create(int x, int y, int radius, int colour, const char* str)
 int circle_destroy(Circle* circle)
 {
     // handle NULL pointer error
-    if(circle == NULL) return FAIL;
+    if(circle == NULL) return FAIL_NULL_PASSED;
 
     // destroy memory
     free(circle->str);
@@ -77,7 +77,7 @@ static int circle_has_coordinate(const Circle* circle, int x, int y)
 int circle_refresh(const Circle* circle)
 {
     // handle NULL pointer error
-    if (circle == NULL) return FAIL;
+    if (circle == NULL) return FAIL_NULL_PASSED;
 
     // for circle radius x
     for(int i = circle->x - circle->radius; i <= circle->x + circle->radius; i++)
@@ -92,7 +92,7 @@ int circle_refresh(const Circle* circle)
                 int result = point(i, j, circle->colour, circle->str);
 
                 // handle invalid point
-                if(result == FAIL) return FAIL; 
+                if(result == FAIL_DRAW) return FAIL_DRAW; 
             }
         }
     }
@@ -105,16 +105,16 @@ int circle_refresh(const Circle* circle)
 int circle(int x, int y, int radius, int colour, const char *str)
 {
     // handle invalid colour error
-     if (colour < 1) return FAIL;
+     if (colour < 1) return FAIL_INVALID_COLOUR;
 
     // handle NULL str error
-    if (str == NULL) return FAIL;
+    if (str == NULL) return FAIL_NULL_STR;
     
     // create pointer
     Circle *circle = circle_create(x, y, radius, colour, str);
 
     // handle malloc error
-    if (circle == NULL) return FAIL;
+    if (circle == NULL) return FAIL_NULL_CREATE;
 
     // draw to screen
     int result = circle_refresh(circle);
@@ -123,7 +123,7 @@ int circle(int x, int y, int radius, int colour, const char *str)
     circle_destroy(circle);
 
     // handle refresh fail
-    if (result == FAIL) return FAIL;
+    if (result == FAIL_DRAW) return FAIL_DRAW;
 
     // exit
     return SUCCESS;

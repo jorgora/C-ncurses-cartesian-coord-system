@@ -1,5 +1,7 @@
 #include <ncurses.h>
 
+#include "../headers/colour_pairs.h"
+
 // set up ncurses colour pairs
 void colour_pairs_init(void)
 {
