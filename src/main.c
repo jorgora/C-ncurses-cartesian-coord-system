@@ -33,7 +33,7 @@ static int init_colour(void)
     {
         printw("Terminal does not support colours");
         getch();
-        return FAIL_NO_COLOUR;
+        return FAIL_COLOUR_UNSUPPORTED;
     }
 
     // start ncurses colors
@@ -52,8 +52,8 @@ int main(void)
     initscr();
 
     // init colour or handle no colour error
-    if(init_colour() == FAIL_NO_COLOUR)
-      {
+    if(init_colour() == FAIL_COLOUR_UNSUPPORTED)
+    {
         // end ncurses
         endwin();
 

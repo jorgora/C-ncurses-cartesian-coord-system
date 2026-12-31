@@ -47,8 +47,11 @@ Func* func_create(Function function, int colour, const char* str)
 // destroy routine for memory 
 int func_destroy(Func* func)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if(func == NULL) return FAIL_NULL_PASSED;
+    if(func == NULL) return FAIL_NULL_POINTER;
 
     // destroy memory
     free(func->str);
@@ -62,11 +65,14 @@ int func_destroy(Func* func)
 // set function pointer of func to be printed
 int func_set_function(Func* func, Function function)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (func == NULL) return FAIL_NULL_PASSED;
+    if (func == NULL) return FAIL_NULL_POINTER;
 
     // handle NULL function error
-    if (function == NULL) return FAIL_NULL_PASSED;
+    if (function == NULL) return FAIL_NULL_FUNCTION;
 
     // assign data
     func->function = function;
@@ -78,8 +84,11 @@ int func_set_function(Func* func, Function function)
 // set colour to be printed to screen
 int func_set_colour(Func* func, int colour)
 {
+     // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (func == NULL) return FAIL_NULL_PASSED;
+    if (func == NULL) return FAIL_NULL_POINTER;
 
     // handle invalid colour error
      if (colour < 1) return FAIL_INVALID_COLOUR;
@@ -95,8 +104,11 @@ int func_set_colour(Func* func, int colour)
 // set string to be printed to screen
 int func_set_str(Func* func, const char* str)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (func == NULL) return FAIL_NULL_PASSED;
+    if (func == NULL) return FAIL_NULL_POINTER;
 
     // handle NULL str error
     if(str == NULL) return FAIL_NULL_STR;
@@ -120,11 +132,14 @@ int func_set_str(Func* func, const char* str)
 // draw on ncurse screen
 int func_refresh(const Func* func)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (func == NULL) return FAIL_NULL_PASSED;
+    if (func == NULL) return FAIL_NULL_POINTER;
 
     // handle NULL function error
-    if (func->function == NULL) return FAIL_NULL_PASSED;
+    if (func->function == NULL) return FAIL_NULL_FUNCTION;
 
     // get maximums from screen size
     int max_y = 0;
@@ -140,8 +155,8 @@ int func_refresh(const Func* func)
         // draw points
         int result = point(i, (int)floor(func->function(i)), func->colour, func->str);
 
-        // handle invalid point
-        if(result == FAIL_DRAW) return FAIL_DRAW;
+        // handle draw error
+        if(result != SUCCESS) return result;
     }
 
     // exit
@@ -151,8 +166,11 @@ int func_refresh(const Func* func)
 // create, refresh then destroy (drawn on the screen)
 int func(Function function, int colour, const char *str)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL function error
-    if (function == NULL) return FAIL_NULL_PASSED;
+    if (function == NULL) return FAIL_NULL_POINTER;
   
     // handle invalid colour error
     if (colour < 1) return FAIL_INVALID_COLOUR;
@@ -164,7 +182,7 @@ int func(Function function, int colour, const char *str)
     Func *func = func_create(function, colour, str);
 
     // handle malloc error
-    if (func == NULL) return FAIL_NULL_CREATE;
+    if (func == NULL) return FAIL_CREATE;
 
     // draw to screen
     int result = func_refresh(func);
@@ -172,9 +190,6 @@ int func(Function function, int colour, const char *str)
     // free memory
     func_destroy(func);
 
-    // handle refresh fail
-    if (result == FAIL_DRAW) return FAIL_DRAW;
-
     // exit
-    return SUCCESS;
+    return result;
 }

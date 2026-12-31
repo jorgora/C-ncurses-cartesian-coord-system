@@ -30,8 +30,11 @@ Numberline* numberline_create(int x, int y, int length, int colour)
 // destroy routine for memory 
 int numberline_destroy(Numberline* numberline)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if(numberline == NULL) return FAIL_NULL_PASSED;
+    if(numberline == NULL) return FAIL_NULL_POINTER;
 
     // destroy memory
     free(numberline);
@@ -43,23 +46,22 @@ int numberline_destroy(Numberline* numberline)
 //draw to ncurses screen
 int numberline_refresh(const Numberline* numberline)
 {
-    // handle NULL pointer error
-    if(numberline == NULL) return FAIL_NULL_PASSED;
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
 
-    // turn on colour
-    attron(COLOR_PAIR(numberline->colour));
+    // handle NULL pointer error
+    if(numberline == NULL) return FAIL_NULL_POINTER;
     
     for(int i = numberline->x; i < (numberline->x + numberline->length + 1); i++)
     {
+        // draw points
         int result = point(numberline->x + i, numberline->y, numberline->colour, "0-");
-      
-        if(result == FAIL_DRAW) return FAIL_DRAW;
+
+        // handle draw error
+        if(result != SUCCESS) return result;
 
     }
-
-    // turn off colour
-    attroff(COLOR_PAIR(numberline->colour));
-
+ 
     // exit
     return SUCCESS;
 }
@@ -67,26 +69,26 @@ int numberline_refresh(const Numberline* numberline)
 // create, refresh then destroy, drawn on screen
 int numberline(int x, int y, int length, int colour)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle invalid colour error
-     if (colour < 1) return FAIL_INVALID_COLOUR;
+    if (colour < 1) return FAIL_INVALID_COLOUR;
   
     // create pointer
     Numberline *numberline = numberline_create(x, y, length, colour);
 
     // handle malloc error
-    if (numberline == NULL) return FAIL_NULL_CREATE;
+    if (numberline == NULL) return FAIL_CREATE;
  
     // draw to screen
     int result = numberline_refresh(numberline);
 
     // free memory
     numberline_destroy(numberline);
-
-    // handle refresh fail
-    if (result == FAIL_DRAW) return FAIL_DRAW;
- 
+  
     // exit
-    return SUCCESS;
+    return result;
 }
 
 

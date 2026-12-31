@@ -24,12 +24,11 @@ static void test_point_invalid_colour_fail(void** state)
     // run function
     int return_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
 
-    // make assertions
-    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
-
     // end ncurses
     endwin();
  
+    // make assertions
+    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
 }
 
 static void test_point_null_str_fail(void** state)
@@ -43,29 +42,29 @@ static void test_point_null_str_fail(void** state)
     // run function
     int return_code = point(10, 11, VALID_COLOUR, NULL);
 
-    // make assertions
-    assert_int_equal(return_code, FAIL_NULL_STR);
-
     // end ncurses
     endwin();
+
+    // make assertions
+    assert_int_equal(return_code, FAIL_NULL_STR);
 }
 
 static void test_point_int_invalid_colour_fail(void** state)
 {
-    // start ncurses
-    initscr();
-  
-    // remove compiler warning (unused state)
+     // remove compiler warning (unused state)
     (void)state;
 
+   // start ncurses
+    initscr();
+  
     // run function
     int return_code = point_int(10, 11, INVALID_COLOUR, 1);
 
-    // make assertions
-    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
-
     // end ncurses
     endwin();
+
+    // make assertions
+    assert_int_equal(return_code, FAIL_INVALID_COLOUR);
 }
 
 int main(void)

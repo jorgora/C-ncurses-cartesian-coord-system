@@ -35,19 +35,19 @@ int point(int x, int y, int colour, const char *str)
     int result = attron(COLOR_PAIR(colour));
 
     // handle colour attribute on error
-    if(result == ERR) return FAIL_COLOUR_ATTRIBUTE_ON_ERROR;
+    if(result == ERR) return FAIL_ATTRON;
 
     // draw point on screen (translated to centre of screen for cartesian system)
     result = mvaddnstr(coord_y, coord_x, str, max_x - coord_x);
-
-    // handle draw error
-    if(result == ERR) return FAIL_DRAW;
 
     // turn off colour
     result = attroff(COLOR_PAIR(colour));
 
     // handle colour attribute off error
-    if(result == ERR) return FAIL_COLOUR_ATTRIBUTE_OFF_ERROR;
+    if(result == ERR) return FAIL_ATTROFF;
+
+    // handle draw error
+    if(result == ERR) return FAIL_DRAW;
 
     // exit
     return SUCCESS;
@@ -72,7 +72,7 @@ int point_int(int x, int y, int colour, int value)
     if (length < 0) return FAIL_STR_CONVERSION;
 
     // handle string truncation error
-    if ((size_t)length >= sizeof(buffer)) return FAIL_STR_BUFFER_OVERFLOW;
+    if ((size_t)length >= sizeof(buffer)) return FAIL_STR_TRUNCATED;
 
     // draw point to screen
     return point(x, y, colour, buffer);

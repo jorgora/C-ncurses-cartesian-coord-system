@@ -31,8 +31,11 @@ Cross* cross_create(int x, int y, int colour)
 // destroy routine for memory 
 int cross_destroy(Cross* cross)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if(cross == NULL) return FAIL_NULL_PASSED;
+    if(cross == NULL) return FAIL_NULL_POINTER;
 
     // destroy memory
     free(cross);
@@ -44,10 +47,13 @@ int cross_destroy(Cross* cross)
 // move to coordinate (x, y)
 int cross_set(Cross* cross, int x, int y)
 {
-    // handle NULL pointer error
-    if (cross == NULL) return FAIL_NULL_PASSED;
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
 
-   // assign data 
+    // handle NULL pointer error
+    if (cross == NULL) return FAIL_NULL_POINTER;
+
+    // assign data 
     cross->x = x;
     cross->y = y;
 
@@ -58,8 +64,11 @@ int cross_set(Cross* cross, int x, int y)
 // move current coordinate by amount
 int cross_move(Cross *cross, int x, int y)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (cross == NULL) return FAIL_NULL_PASSED;
+    if (cross == NULL) return FAIL_NULL_POINTER;
 
     // assign data
     cross->x += x;
@@ -72,8 +81,11 @@ int cross_move(Cross *cross, int x, int y)
 // set colour to be printed
 int cross_set_colour(Cross* cross, int colour)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
     // handle NULL pointer error
-    if (cross == NULL) return FAIL_NULL_PASSED;
+    if (cross == NULL) return FAIL_NULL_POINTER;
 
     // handle invalid colour error
     if (colour < 1) return FAIL_INVALID_COLOUR;
@@ -88,7 +100,11 @@ int cross_set_colour(Cross* cross, int colour)
 // draw to ncurses screen
 int cross_refresh(const Cross* cross)
 {
-    if (cross == NULL) return FAIL_NULL_PASSED;
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
+    // handle NULL pointer error
+    if (cross == NULL) return FAIL_NULL_POINTER;
 
     // get terminal dimensions
     int rows = 0;
@@ -131,7 +147,11 @@ int cross_refresh(const Cross* cross)
 
             if (cross->y > min_y)
             {
-              point_int(x, cross->y - 1, cross->colour, units);
+                // draw points
+                int result = point_int(x, cross->y - 1, cross->colour, units);
+
+                // handle draw error
+                if(result != SUCCESS) return result;
             }
         }
     }
@@ -142,11 +162,17 @@ int cross_refresh(const Cross* cross)
 // create, refresh then destroy
 int cross(int x, int y, int colour)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL_NO_NCURSES;
+
+    // handle invalid colour error
+    if (colour < 1) return FAIL_INVALID_COLOUR;
+
     // create pointer
     Cross* cross = cross_create(x, y, colour);
 
     // handle malloc error
-    if (cross == NULL) return FAIL_NULL_CREATE;
+    if (cross == NULL) return FAIL_CREATE;
 
     // draw to screen 
     int result = cross_refresh(cross);
@@ -154,9 +180,6 @@ int cross(int x, int y, int colour)
     // free memory
     cross_destroy(cross);
 
-    // handle refresh fail
-    if (result == FAIL_DRAW) return FAIL_DRAW;
-
     // exit
-    return SUCCESS;
+    return result;
 }
