@@ -15,6 +15,9 @@
 // ensure points get created
 static void test_cross_create_success(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Cross* cross = cross_create(10, 11, VALID_COLOUR);
 
@@ -32,6 +35,9 @@ static void test_cross_create_success(void** state)
 
 static void test_cross_create_invalid_colour_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create poiinter
     Cross* cross = cross_create(10, 11, INVALID_COLOUR);
 

@@ -115,7 +115,10 @@ int rect_outline_refresh(const Rect_Outline *rect_outline)
             if (i == 0 || i == rect_outline->width - 1 || j == 0 || j == rect_outline->height - 1)
             {
                 // draw points
-                point(i, j, rect_outline->colour, rect_outline->str);
+                int result = point(i, j, rect_outline->colour, rect_outline->str);
+
+                // handle invalid point
+                if(result == FAIL) return FAIL; 
             }
         }
     }

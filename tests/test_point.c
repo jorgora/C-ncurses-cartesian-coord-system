@@ -16,6 +16,9 @@
 
 static void test_point_invalid_colour_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // run function
     int return_code = point(10, 11, INVALID_COLOUR, VALID_STRING);
 
@@ -25,6 +28,9 @@ static void test_point_invalid_colour_fail(void** state)
 
 static void test_point_null_str_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // run function
     int return_code = point(10, 11, VALID_COLOUR, NULL);
 
@@ -34,6 +40,9 @@ static void test_point_null_str_fail(void** state)
 
 static void test_point_int_invalid_colour_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // run function
     int return_code = point_int(10, 11, INVALID_COLOUR, 1);
 

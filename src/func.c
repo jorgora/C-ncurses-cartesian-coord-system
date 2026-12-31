@@ -35,7 +35,6 @@ Func* func_create(Function function, int colour, const char* str)
         return NULL;
     }
 
-
     // assign data
     func->function = function;
     func->colour = colour;
@@ -61,8 +60,11 @@ int func_destroy(Func* func)
 
 
 // set function pointer of func to be printed
-int func_set_func(Func* func, Function function)
+int func_set_function(Func* func, Function function)
 {
+    // handle NULL function error
+    if (function == NULL) return FAIL;
+
     // handle NULL pointer error
     if (func == NULL) return FAIL;
 
@@ -124,6 +126,9 @@ int func_refresh(const Func* func)
     // handle NULL pointer error
     if (func == NULL) return FAIL;
 
+    // handle NULL function error
+    if (func->function == NULL) return FAIL;
+
     // get maximums from screen size
     int max_y = 0;
     int max_x = 0;
@@ -136,7 +141,10 @@ int func_refresh(const Func* func)
     for(int i = NEGATIVE_X_MINIMUM; i <= max_x; i++)
     {
         // draw points
-        point(i, (int)floor(func->function(i)), func->colour, func->str);   
+        int result = point(i, (int)floor(func->function(i)), func->colour, func->str);
+
+        // handle invalid point
+        if(result == FAIL) return FAIL;
     }
 
     // exit
@@ -146,8 +154,11 @@ int func_refresh(const Func* func)
 // create, refresh then destroy (drawn on the screen)
 int func(Function function, int colour, const char *str)
 {
+    // handle NULL function error
+    if (function == NULL) return FAIL;
+  
     // handle invalid colour error
-     if (colour < 1) return FAIL;
+    if (colour < 1) return FAIL;
 
     // handle NULL str error
     if (str == NULL) return FAIL;

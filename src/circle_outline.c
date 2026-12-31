@@ -88,7 +88,9 @@ int circle_outline_refresh(const Circle_Outline* circle_outline)
                 if(i >= circle_outline->x + circle_outline->radius || j >= circle_outline->y + circle_outline->radius)
                 {
                     // draw points
-                    point(i, j, circle_outline->colour, circle_outline->str);
+                    int result = point(i, j, circle_outline->colour, circle_outline->str);
+
+                  if(result == FAIL) return FAIL;
                 }
             }
         }
@@ -121,6 +123,7 @@ int circle_outline(int x, int y, int radius, int colour, const char *str)
 
     // handle refresh fail
     if (result == FAIL) return FAIL;
+
     // exit
     return SUCCESS;
 }

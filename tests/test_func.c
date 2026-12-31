@@ -14,7 +14,7 @@
 #define VALID_STRING "tt"
 
 
-double square(double x)
+static double square(double x)
 {
     return x * x; 
 }
@@ -22,6 +22,9 @@ double square(double x)
 // ensure points get created
 static void test_func_create_success(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Func* func = func_create(square, VALID_COLOUR, VALID_STRING);
 
@@ -38,7 +41,10 @@ static void test_func_create_success(void** state)
 
 static void test_func_create_invalid_colour_fail(void** state)
 {
-    // create pointer
+    // remove compiler warning (unused state)
+    (void)state;
+
+   // create pointer
     Func* func = func_create(square, INVALID_COLOUR, VALID_STRING);
 
     // make assertions
@@ -47,7 +53,10 @@ static void test_func_create_invalid_colour_fail(void** state)
 
 static void test_func_create_null_str_fail(void** state)
 {
-    // create pointer
+    // remove compiler warning (unused state)
+    (void)state;
+
+   // create pointer
     Func* func = func_create(square, VALID_COLOUR, NULL);
 
     // make assertions

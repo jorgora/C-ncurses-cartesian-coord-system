@@ -8,6 +8,9 @@
 // draw on screen
 int point(int x, int y, int colour, const char *str)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL;
+  
     // handle invalid colour error
      if (colour < 1) return FAIL;
 
@@ -20,13 +23,30 @@ int point(int x, int y, int colour, const char *str)
     getmaxyx(stdscr, max_y, max_x);
 
     // turn on colour
-    attron(COLOR_PAIR(colour));
+    int result = attron(COLOR_PAIR(colour));
+
+    // handle colour attribute on error
+    if(result == ERR) return FAIL;
+  
+    // calculate_coordinates
+    int coord_x = (max_x / 2) + (x * 2);
+    int coord_y = (max_y / 2) - y;
+
+    // do not draw pointt if off screen
+    if (coord_x < 0 || coord_x >= max_x) return SUCCESS;
+    if (coord_y < 0 || coord_y >= max_y) return SUCCESS;
 
     // draw point on screen (translated to centre of screen for cartesian system)
-    mvprintw((max_y / 2) - y, (max_x / 2) + (x * 2), "%s", str);
+    result = mvprintw(coord_y, coord_x, "%s", str);
+
+    // handle draw error
+    if(result == ERR) return FAIL;
 
     // turn off colour
-    attroff(COLOR_PAIR(colour));
+    result = attroff(COLOR_PAIR(colour));
+
+    // handle colour attribute off error
+    if(result == ERR) return FAIL;
 
     // exit
     return SUCCESS;
@@ -35,6 +55,9 @@ int point(int x, int y, int colour, const char *str)
 // draw on screen (input is an int value)
 int point_int(int x, int y, int colour, int value)
 {
+    // handle uninitialised ncurses error
+    if (stdscr == NULL) return FAIL;
+
     // handle invalid colour error
     if (colour < 1) return FAIL;
 

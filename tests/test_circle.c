@@ -17,6 +17,9 @@
 // ensure points get created
 static void test_circle_create_success(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Circle* circle = circle_create(10, 11, 12, VALID_COLOUR, VALID_STRING);
 
@@ -37,6 +40,9 @@ static void test_circle_create_success(void** state)
 
 static void test_circle_create_invalid_colour_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Circle* circle = circle_create(10, 20, 4, INVALID_COLOUR, VALID_STRING);
 
@@ -46,6 +52,9 @@ static void test_circle_create_invalid_colour_fail(void** state)
 
 static void test_circle_create_null_str_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Circle* circle = circle_create(10, 20, 4, VALID_COLOUR, NULL);
 

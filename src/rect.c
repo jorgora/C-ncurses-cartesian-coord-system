@@ -127,7 +127,9 @@ int rect_refresh(const Rect *rect)
             int x = rect->x + (i * x_direction);
             int y = rect->y + (j * y_direction);
 
-            point(x, y, rect->colour, rect->str);
+            int result = point(x, y, rect->colour, rect->str);
+
+            if(result == FAIL) return FAIL;
         }
     }
 

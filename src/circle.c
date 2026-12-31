@@ -89,8 +89,10 @@ int circle_refresh(const Circle* circle)
             if(circle_has_coordinate(circle, i, j))
             {
                 // draw points
-                point(i, j, circle->colour, circle->str);
+                int result = point(i, j, circle->colour, circle->str);
 
+                // handle invalid point
+                if(result == FAIL) return FAIL; 
             }
         }
     }

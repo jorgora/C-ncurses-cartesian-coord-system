@@ -3,8 +3,13 @@
 # compiler
 CC = clang
 
+# preprocessor flags
+CPPFLAGS = -Iheaders
+CPPFLAGS += -D_POSIX_C_SOURCE=200809L
+
 # compiler flags
-CFLAGS = -Wall -Wextra -pedantic -Wno-gnu-statement-expression
+CFLAGS = -std=c17
+CFLAGS += -Wall -Wextra -Wpedantic
 CFLAGS += -Wshadow
 CFLAGS += -Wconversion
 CFLAGS += -Wsign-conversion
@@ -12,50 +17,77 @@ CFLAGS += -Wstrict-prototypes
 CFLAGS += -Wmissing-prototypes
 CFLAGS += -Wformat=2
 CFLAGS += -Wundef
+CFLAGS += -Werror=return-type
 
-# linker flags
-LDFLAGS = -lncurses -lm -lcmocka
+# linker libraries
+LDLIBS = -lncurses -lm
 
-# header files
-INCLUDES = -Iheaders
+# testing libraries
+TEST_LIBS = -lcmocka
 
-# list all .c files in src
-SRC = $(shell find src -name "*.c")
-
-# for each .c file, create a .o object file
-OBJ = $(SRC:.c=.o)
-
-# testing .c files
-TEST_SRC = $(wildcard tests/*.c)
-TEST_OBJ = $(TEST_SRC:.c=)
-
+# sanitizer flags
+SAN_FLAGS = -fsanitize=address,undefined,float-cast-overflow
+SAN_FLAGS += -fno-omit-frame-pointer
 
 # name of executable
 EXEC = cartesian-c-ncurses
 
-# default target to build project when 'make' is run with no args
+# list all .c files in src
+SRC = $(wildcard src/*.c)
+
+# create list of object files
+OBJ = $(SRC:.c=.o)
+
+# object files excluding main
+CORE = $(filter-out src/main.o,$(OBJ))
+
+# list all testing files
+TEST_SRC = $(wildcard tests/test_*.c)
+
+# testing object files
+TEST_OBJ = $(TEST_SRC:.c=.o)
+
+# testing executables
+TEST_BIN = $(TEST_SRC:.c=)
+
+# dependency files
+DEPS = $(OBJ:.o=.d) $(TEST_OBJ:.o=.d)
+
+# targets that do not represent files
+.PHONY: all test run clean sanitize
+
+# default target
 all: $(EXEC)
 
-# Rule to create executable file from object files
+# create executable
 $(EXEC): $(OBJ)
-	$(CC) $(OBJ) -o $(EXEC) $(LDFLAGS)
+	$(CC) $(LDFLAGS) $^ -o $@ $(LDLIBS)
 
-test: $(TEST_OBJ)
-	@for t in $(TEST_OBJ); do ./$$t || exit 1; done
+# create testing executables
+$(TEST_BIN): %: %.o $(CORE)
+	$(CC) $(LDFLAGS) $^ -o $@ $(LDLIBS) $(TEST_LIBS)
 
-# Test target: compiles src files (except main) and test files
-# pattern rule
-tests/test_%: tests/test_%.c $(filter-out src/main.o, $(OBJ))
-	$(CC) $(CFLAGS) $(INCLUDES) $^ -lcmocka $(LDFLAGS) -o $@
-
-# Rule to compile .c files into .o object files
+# compile .c files into .o files
 %.o: %.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
 
-# clean: remove object and executable files
-clean:
-	rm -f $(OBJ) $(TEST_OBJ) $(EXEC) 
+# run all tests
+test: $(TEST_BIN)
+	@for t in $(TEST_BIN); do ./$$t || exit 1; done
 
-# Run the compiled program (after it's built)
+# run program
 run: $(EXEC)
 	./$(EXEC)
+
+# compile and test with sanitizers
+sanitize:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="$(CFLAGS) -g3 -O1 $(SAN_FLAGS)" \
+	        LDFLAGS="$(LDFLAGS) $(SAN_FLAGS)" all test
+
+# remove generated files
+clean:
+	rm -f $(OBJ) $(TEST_OBJ) $(TEST_BIN) $(DEPS) $(EXEC)
+
+# include automatically generated dependencies
+-include $(DEPS)

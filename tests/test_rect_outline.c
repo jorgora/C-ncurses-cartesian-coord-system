@@ -16,6 +16,9 @@
 // ensure points get created
 static void test_rect_outline_create_success(void **state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Rect_Outline* rect_outline = rect_outline_create(10, 11, 12, 13, VALID_COLOUR, VALID_STRING);
 
@@ -36,6 +39,9 @@ static void test_rect_outline_create_success(void **state)
 
 static void test_rect_outline_create_invalid_colour_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Rect_Outline* rect_outline = rect_outline_create(10, 11, 12, 13, INVALID_COLOUR, VALID_STRING);
 
@@ -45,6 +51,9 @@ static void test_rect_outline_create_invalid_colour_fail(void** state)
 
 static void test_rect_outline_create_null_str_fail(void** state)
 {
+    // remove compiler warning (unused state)
+    (void)state;
+
     // create pointer
     Rect_Outline* rect_outline = rect_outline_create(10, 11, 12, 13, VALID_COLOUR, NULL);
 
