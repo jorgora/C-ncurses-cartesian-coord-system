@@ -1,6 +1,8 @@
 #ifndef RECT_H_
 #define RECT_H_
 
+#include "exit_codes.h"
+
 typedef struct
 {
     int x;
@@ -15,18 +17,18 @@ typedef struct
 Rect* rect_create(int x, int y, int width, int height, int colour, const char* str);
 
 // destroy routine for memory
-int rect_destroy(Rect* rect);
+Exit_Code rect_destroy(Rect* rect);
 
 // set colour to be printed
-int rect_set_colour(Rect* rect, int colour);
+Exit_Code rect_set_colour(Rect* rect, int colour);
 
 // set string to be printed
-int rect_set_str(Rect* rect, const char* str);
+Exit_Code rect_set_str(Rect* rect, const char* str);
 
 // draw to ncurses screen
-int rect_refresh(const Rect* rect);
+Exit_Code rect_refresh(const Rect* rect);
 
 // create, refresh then destroy (drawn to screen)
-int rect(int x, int y, int width, int height, int colour, const char* str);
+Exit_Code rect(int x, int y, int width, int height, int colour, const char* str);
 
 #endif // RECT_H_

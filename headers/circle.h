@@ -1,6 +1,8 @@
 #ifndef CIRCLE_H_
 #define CIRCLE_H_
 
+#include "exit_codes.h"
+
 typedef struct
 {
     int x;
@@ -14,12 +16,12 @@ typedef struct
 Circle* circle_create(int x, int y, int radius, int colour, const char* str);
 
 // destroy routine for memory
-int circle_destroy(Circle* circle);
+Exit_Code circle_destroy(Circle* circle);
 
 //draw to ncurses screen
-int circle_refresh(const Circle* circle);
+Exit_Code circle_refresh(const Circle* circle);
 
 //create, refresh then destroy (draw to screen)
-int circle(int x, int y, int radius, int colour, const char* str);
+Exit_Code circle(int x, int y, int radius, int colour, const char* str);
 
 #endif // CIRCLE_H_

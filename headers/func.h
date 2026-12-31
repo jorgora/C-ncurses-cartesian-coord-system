@@ -1,6 +1,8 @@
 #ifndef FUNC_H_
 #define FUNC_H_
 
+#include "exit_codes.h"
+
 typedef double (*Function) (double);
 
 typedef struct
@@ -14,21 +16,21 @@ typedef struct
 Func* func_create(Function function, int colour, const char* str);
 
 // destroy rountine for memory
-int func_destroy(Func* func);
+Exit_Code func_destroy(Func* func);
 
 // set function pointer of func to be printed
-int func_set_function(Func* func, Function function);
+Exit_Code func_set_function(Func* func, Function function);
 
 // set colour to be printed 
-int func_set_colour(Func* func, int colour);
+Exit_Code func_set_colour(Func* func, int colour);
 
 // set string to be printed 
-int func_set_str(Func* func, const char* str);
+Exit_Code func_set_str(Func* func, const char* str);
 
 // draw on ncurses screen
-int func_refresh(const Func* func);
+Exit_Code func_refresh(const Func* func);
 
 // create, refresh then destroy (drawn on the screen)
-int func(Function function, int colour, const char* str);
+Exit_Code func(Function function, int colour, const char* str);
 
 #endif // FUNC_H_
